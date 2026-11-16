@@ -644,11 +644,10 @@ lenisInstance.stop();
 
 lenisInstance.on('scroll', ScrollTrigger.update);
 
-// Sincronizzazione precisa tra Lenis e GSAP Ticker per eliminare jitter
+// Sincronizzazione precisa tra Lenis e GSAP Ticker
 gsap.ticker.add((time) => {
     lenisInstance.raf(time * 1000);
 });
-gsap.ticker.lagSmoothing(0);
 
 // ==================== 4. CURSOR & AMBIENT SPOTLIGHT ====================
 const techCursor = document.querySelector('.tech-cursor');
@@ -1002,18 +1001,24 @@ function revealSite() {
     });
 
     preTl
-        .to('.preloader-inner', { y: -12, opacity: 0, duration: 0.45, ease: 'power2.inOut' })
+        .to('.preloader-inner', { y: -12, opacity: 0, duration: 0.35, ease: 'power2.inOut' })
         .to(preloader, {
             opacity: 0,
-            duration: 0.75,
-            ease: 'power2.inOut'
-        }, '-=0.15')
-        .to('.hero-badge', { y: 0, opacity: 1, duration: 0.9, ease: 'power2.out' }, '-=0.45')
-        .to('.hero-line', { yPercent: 0, y: 0, opacity: 1, duration: 1.35, ease: 'power3.out', stagger: 0.14 }, '-=0.75')
-        .to('.hero-object', { y: 0, scale: 1, opacity: 1, duration: 1.45, ease: 'power2.out' }, '-=1.25')
-        .to('.hero-role', { y: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }, '-=0.95')
-        .to('.hero-subtitle', { y: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }, '-=0.75')
-        .to('.hero-scroll', { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }, '-=0.65')
+            duration: 0.5,
+            ease: 'power2.inOut',
+            onComplete: () => {
+                if (preloader) {
+                    preloader.style.visibility = 'hidden';
+                    preloader.style.display = 'none';
+                }
+            }
+        }, '-=0.1')
+        .to('.hero-badge', { y: 0, opacity: 1, duration: 0.9, ease: 'power2.out' }, '-=0.15')
+        .to('.hero-line', { yPercent: 0, y: 0, opacity: 1, duration: 1.3, ease: 'power3.out', stagger: 0.14 }, '-=0.75')
+        .to('.hero-object', { y: 0, scale: 1, opacity: 1, duration: 1.4, ease: 'power2.out' }, '-=1.2')
+        .to('.hero-role', { y: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }, '-=0.9')
+        .to('.hero-subtitle', { y: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }, '-=0.7')
+        .to('.hero-scroll', { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }, '-=0.6')
         .call(() => {
             heroRevealed = true;
             startRoleTyping();
@@ -1146,7 +1151,7 @@ function initScrollAnimations() {
 
     // Floating 3D Scene animation (skipped when reduced motion is requested)
     if (!prefersReducedMotion) {
-        gsap.to('.cube-scene', { y: '-=16', duration: 3.5, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1 });
+        gsap.to('.cube-scene', { y: '-=16', duration: 3.5, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.0 });
     }
 
     // Interactive Holographic Cube 3D Physics
