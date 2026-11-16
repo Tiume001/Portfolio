@@ -959,11 +959,11 @@ function revealSite() {
 
     if (prefersReducedMotion) {
         gsap.set('.hero-badge', { y: 0, opacity: 1 });
-        gsap.set('.hero-line', { y: 0 });
-        gsap.set('.hero-role', { opacity: 1 });
-        gsap.set('.hero-subtitle', { opacity: 1 });
-        gsap.set('.hero-object', { opacity: 1, scale: 1 });
-        gsap.set('.hero-scroll', { opacity: 1 });
+        gsap.set('.hero-line', { y: 0, opacity: 1 });
+        gsap.set('.hero-role', { y: 0, opacity: 1 });
+        gsap.set('.hero-subtitle', { y: 0, opacity: 1 });
+        gsap.set('.hero-object', { yPercent: -50, y: 0, opacity: 1, scale: 1 });
+        gsap.set('.hero-scroll', { y: 0, opacity: 1 });
         gsap.to(preloader, {
             opacity: 0,
             duration: 0.35,
@@ -980,37 +980,44 @@ function revealSite() {
         return;
     }
 
+    // Pre-normalize transforms on compositor before starting the reveal timeline
+    gsap.set('.hero-object', { yPercent: -50, y: 16, scale: 0.88, opacity: 0, force3D: true });
+    gsap.set('.hero-line', { y: '60%', opacity: 0, force3D: true });
+    gsap.set('.hero-badge', { y: 12, opacity: 0, force3D: true });
+    gsap.set(['.hero-role', '.hero-subtitle', '.hero-scroll'], { y: 10, opacity: 0, force3D: true });
+
     const preTl = gsap.timeline({
+        defaults: { force3D: true },
         onComplete: () => {
             if (preloader) {
                 preloader.style.visibility = 'hidden';
                 preloader.style.display = 'none';
             }
-            ScrollTrigger.refresh();
+            document.body.classList.remove('is-preloading');
+            lenisInstance.start();
+            gsap.set(['.hero-badge', '.hero-line', '.hero-role', '.hero-subtitle', '.hero-scroll', '.hero-object'], {
+                clearProps: 'willChange'
+            });
         }
     });
 
     preTl
-        .to('.preloader-inner', { y: -16, opacity: 0, duration: 0.45, ease: 'power2.inOut' })
+        .to('.preloader-inner', { y: -12, opacity: 0, duration: 0.45, ease: 'power2.inOut' })
         .to(preloader, {
-            yPercent: -100,
-            duration: 0.85,
-            ease: 'power3.inOut',
-            onComplete: () => {
-                document.body.classList.remove('is-preloading');
-                lenisInstance.start();
-            }
+            opacity: 0,
+            duration: 0.75,
+            ease: 'power2.inOut'
         }, '-=0.15')
-        .to('.hero-badge', { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out' }, '-=0.45')
-        .to('.hero-line', { y: 0, duration: 1.15, ease: 'power3.out', stagger: 0.1 }, '-=0.6')
-        .to('.hero-role', { opacity: 1, duration: 0.65, ease: 'power2.out' }, '-=0.55')
-        .to('.hero-subtitle', { opacity: 1, duration: 0.65, ease: 'power2.out' }, '-=0.45')
-        .to('.hero-object', { opacity: 1, scale: 1, duration: 1.15, ease: 'power3.out' }, '-=0.85')
-        .to('.hero-scroll', { opacity: 1, duration: 0.55, ease: 'power2.out' }, '-=0.45')
+        .to('.hero-badge', { y: 0, opacity: 1, duration: 0.9, ease: 'power2.out' }, '-=0.45')
+        .to('.hero-line', { y: 0, opacity: 1, duration: 1.35, ease: 'power3.out', stagger: 0.14 }, '-=0.75')
+        .to('.hero-object', { y: 0, scale: 1, opacity: 1, duration: 1.45, ease: 'power2.out' }, '-=1.25')
+        .to('.hero-role', { y: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }, '-=0.95')
+        .to('.hero-subtitle', { y: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }, '-=0.75')
+        .to('.hero-scroll', { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }, '-=0.65')
         .call(() => {
             heroRevealed = true;
             startRoleTyping();
-        }, null, '-=0.55');
+        }, null, '-=0.65');
 }
 
 function runRealPreloader() {

@@ -145,6 +145,7 @@
 html {
     background-color: var(--bg-main);
     overscroll-behavior: none;
+    scrollbar-gutter: stable;
     transition: background-color 0.5s ease;
 }
 
@@ -235,7 +236,7 @@ body.is-preloading {
     justify-content: center;
     overflow: hidden;
     transition: background 0.5s ease;
-    will-change: transform, opacity;
+    will-change: opacity;
 }
 
 .preloader::before {
@@ -766,18 +767,42 @@ body.is-preloading {
 
 .hero-badge {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translate3d(0, 12px, 0);
+    will-change: transform, opacity;
     @media (prefers-reduced-motion: reduce) {
         transform: none;
+        will-change: auto;
     }
 }
 
 .hero-line {
-    transform: translateY(110%);
+    opacity: 0;
+    transform: translate3d(0, 60%, 0);
     white-space: nowrap;
     max-width: 100%;
+    will-change: transform, opacity;
+    @media (prefers-reduced-motion: reduce) {
+        opacity: 1;
+        transform: none;
+        will-change: auto;
+    }
+}
+
+.hero-role,
+.hero-subtitle,
+.hero-scroll {
+    transform: translate3d(0, 10px, 0);
+    will-change: transform, opacity;
     @media (prefers-reduced-motion: reduce) {
         transform: none;
+        will-change: auto;
+    }
+}
+
+.hero-object {
+    will-change: transform, opacity;
+    @media (prefers-reduced-motion: reduce) {
+        will-change: auto;
     }
 }
 
