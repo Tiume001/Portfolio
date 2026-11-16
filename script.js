@@ -959,7 +959,7 @@ function revealSite() {
 
     if (prefersReducedMotion) {
         gsap.set('.hero-badge', { y: 0, opacity: 1 });
-        gsap.set('.hero-line', { y: 0, opacity: 1 });
+        gsap.set('.hero-line', { yPercent: 0, y: 0, opacity: 1 });
         gsap.set('.hero-role', { y: 0, opacity: 1 });
         gsap.set('.hero-subtitle', { y: 0, opacity: 1 });
         gsap.set('.hero-object', { yPercent: -50, y: 0, opacity: 1, scale: 1 });
@@ -982,7 +982,7 @@ function revealSite() {
 
     // Pre-normalize transforms on compositor before starting the reveal timeline
     gsap.set('.hero-object', { yPercent: -50, y: 16, scale: 0.88, opacity: 0, force3D: true });
-    gsap.set('.hero-line', { y: '60%', opacity: 0, force3D: true });
+    gsap.set('.hero-line', { yPercent: 60, y: 0, opacity: 0, force3D: true });
     gsap.set('.hero-badge', { y: 12, opacity: 0, force3D: true });
     gsap.set(['.hero-role', '.hero-subtitle', '.hero-scroll'], { y: 10, opacity: 0, force3D: true });
 
@@ -1009,7 +1009,7 @@ function revealSite() {
             ease: 'power2.inOut'
         }, '-=0.15')
         .to('.hero-badge', { y: 0, opacity: 1, duration: 0.9, ease: 'power2.out' }, '-=0.45')
-        .to('.hero-line', { y: 0, opacity: 1, duration: 1.35, ease: 'power3.out', stagger: 0.14 }, '-=0.75')
+        .to('.hero-line', { yPercent: 0, y: 0, opacity: 1, duration: 1.35, ease: 'power3.out', stagger: 0.14 }, '-=0.75')
         .to('.hero-object', { y: 0, scale: 1, opacity: 1, duration: 1.45, ease: 'power2.out' }, '-=1.25')
         .to('.hero-role', { y: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }, '-=0.95')
         .to('.hero-subtitle', { y: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }, '-=0.75')
