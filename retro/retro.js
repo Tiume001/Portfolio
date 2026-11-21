@@ -15,7 +15,7 @@ function fixRetroHtml(html) {
     if (!html) return '';
     return html
         .replace(/src=(['"])assets\//g, 'src=$1../assets/')
-        .replace(/src=(['"])project_placeholder\.png/g, 'src=$1../project_placeholder.png')
+        .replace(/src=(['"])project_placeholder\.(png|svg|webp)/g, 'src=$1../project_placeholder.$2')
         .replace(/href=(['"])assets\//g, 'href=$1../assets/');
 }
 
@@ -170,13 +170,8 @@ window.confirmShutdown = function() {
         }, 1100);
     } else if (selected === 'dos') {
         window.openApp('terminal');
-        const term = document.getElementById('win-terminal');
-        if (term) {
-            term.classList.add('is-maximized');
-            term.style.top = '0px';
-            term.style.left = '0px';
-            term.style.width = '100vw';
-            term.style.height = 'calc(100vh - 32px)';
+        if (window.maximizeApp) {
+            window.maximizeApp('terminal');
         }
         if (window.appendDosOutput) {
             window.appendDosOutput('\nSessione MS-DOS Prompt avviata a schermo intero.');
@@ -337,6 +332,14 @@ document.addEventListener('DOMContentLoaded', () => {
         renderWindows();
         renderTaskbar();
     }
+
+    window.maximizeApp = function(id) {
+        const win = windowState[id];
+        if (!win) return;
+        win.isMaximized = true;
+        renderWindows();
+        renderTaskbar();
+    };
 
     function renderWindows() {
         const mobile = isMobile();
@@ -637,7 +640,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div style="background: #e9e9e9; border: 2px inset #808080; padding: 12px; margin-top: 14px;">
                             <b style="color: #000080;">📌 Navigazione Rapida:</b>
                             <ul style="margin-left: 20px; margin-top: 6px; line-height: 1.7;">
-                                <li><a href="#" onclick="window.navRetro('progetti'); return false;" style="color: #0000ff; font-weight: bold;">📁 Mostra tutti i Progetti realizzati (6)</a></li>
+                                <li><a href="#" onclick="window.navRetro('progetti'); return false;" style="color: #0000ff; font-weight: bold;">📁 Mostra tutti i Progetti realizzati (${projects.length})</a></li>
                                 <li><a href="#" onclick="window.navRetro('competenze'); return false;" style="color: #0000ff; font-weight: bold;">🛠 Visualizza lo Stack Tecnologico Completo</a></li>
                                 <li><a href="#" onclick="window.openApp('notepad'); return false;" style="color: #0000ff;">📄 Apri il Curriculum.txt nel Blocco Note</a></li>
                                 <li><a href="#" onclick="window.openApp('terminal'); return false;" style="color: #0000ff;">📟 Avvia la Shell MS-DOS Prompt</a></li>
@@ -685,7 +688,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <p style="font-size: 13px; line-height: 1.45; margin-bottom: 8px;">${p.shortDesc || ''}</p>
                             <div class="retro-badge-row">${tagsHtml}</div>
                             <div style="margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                                ${(p.link && p.link !== '#') ? `<a href="${p.link}" target="_blank" class="btn-win95" style="font-size: 11px;">🌐 Visita Sito Live</a>` : ''}
+                                ${(p.link && p.link !== '#') ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn-win95" style="font-size: 11px;">🌐 Visita Sito Live</a>` : ''}
                                 <button class="retro-btn" onclick="window.viewProjectDetail('${p.id}')">🔍 Leggi Dettagli</button>
                             </div>
                         </div>
@@ -715,9 +718,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p style="font-size: 13px; margin-bottom: 8px;">Sviluppo di interfacce reattive ad alte prestazioni, SPA, SSR e sviluppo iOS nativo geospaziale.</p>
                     <table border="1" cellpadding="6" cellspacing="0" style="width: 100%; border-collapse: collapse; font-size: 12px; background: #fff;">
                         <tr style="background: #e0e0e0;"><th>Area</th><th>Tecnologie Chiave</th><th>Applicato in</th></tr>
-                        <tr><td>Ecosistema React</td><td>React 18/19, Next.js, TypeScript, State Management</td><td>Tour Guide App, Portfolio Personale</td></tr>
-                        <tr><td>Mobile & Mappe</td><td>Swift, MapKit JS, iOS Native, Face ID, Geofencing</td><td>Gestione Lavori Venezia (Whitelabel)</td></tr>
-                        <tr><td>UI & Motion</td><td>Tailwind CSS, GSAP Motion, Vanilla CSS, A11y 60fps</td><td>Portfolio Personale, Progetti Sperimentali</td></tr>
+                        <tr><td>Ecosistema React</td><td>React 19, Next.js 16 (PWA), TypeScript, Framer Motion</td><td>Gestionale Logistica Marittima, Portfolio</td></tr>
+                        <tr><td>Mobile & Mappe GIS</td><td>Swift, MapKit JS 5, Leaflet/OSM, Live GPS Routing, Face ID</td><td>Gestionale Logistica Marittima, Villa Timea</td></tr>
+                        <tr><td>UI, Motion & i18n</td><td>Tailwind CSS v4, GSAP & Lenis, Vanilla JS/CSS, i18n, A11y</td><td>Villa Timea, Tour Guide App, Portfolio</td></tr>
                     </table>
                 </div>
 
@@ -726,7 +729,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p style="font-size: 13px; margin-bottom: 8px;">Persistenza, sicurezza a livello di riga (RLS), microservizi asincroni e parsing dati.</p>
                     <table border="1" cellpadding="6" cellspacing="0" style="width: 100%; border-collapse: collapse; font-size: 12px; background: #fff;">
                         <tr style="background: #e0e0e0;"><th>Area</th><th>Tecnologie Chiave</th><th>Applicato in</th></tr>
-                        <tr><td>Database Relazionale</td><td>Supabase, PostgreSQL, RLS Policies, Realtime Sync</td><td>Gestione Lavori Venezia</td></tr>
+                        <tr><td>Database & Cloud Storage</td><td>Supabase, PostgreSQL, Cloudflare R2 (S3), RLS, Realtime Sync</td><td>Gestionale Logistica Marittima</td></tr>
                         <tr><td>Microservizi & API</td><td>Node.js, Express, Python 3, FastAPI, Data Automation</td><td>Tool Geocoding Automatico Civici</td></tr>
                         <tr><td>Backend Tradizionale</td><td>PHP, Laravel MVC, Eloquent ORM, MySQL</td><td>Applicativi Web Enterprise</td></tr>
                     </table>
@@ -758,9 +761,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div style="margin-bottom: 12px;">
                         <label style="display: block; font-size: 12px; font-weight: bold; margin-bottom: 2px;">Canali di Rete Ufficiali:</label>
                         <ul style="margin-left: 20px; font-size: 13px; line-height: 1.6;">
-                            <li><a href="https://github.com/Tiume001" target="_blank" style="color: #0000ff;">GitHub Repository (Tiume001)</a></li>
-                            <li><a href="https://www.linkedin.com/in/mattia-scarpa-a20a6b277/" target="_blank" style="color: #0000ff;">LinkedIn Professional Profile</a></li>
-                            <li><a href="https://g.dev/mattiascarpa" target="_blank" style="color: #0000ff;">Google Developer Profile</a></li>
+                            <li><a href="https://github.com/Tiume001" target="_blank" rel="noopener noreferrer" style="color: #0000ff;">GitHub Repository (Tiume001)</a></li>
+                            <li><a href="https://www.linkedin.com/in/mattia-scarpa-a20a6b277/" target="_blank" rel="noopener noreferrer" style="color: #0000ff;">LinkedIn Professional Profile</a></li>
+                            <li><a href="https://g.dev/mattiascarpa" target="_blank" rel="noopener noreferrer" style="color: #0000ff;">Google Developer Profile</a></li>
                         </ul>
                     </div>
                     <div style="background: #e8e8e8; border: 2px inset #999; padding: 12px;">
@@ -806,7 +809,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h4 style="font-size: 14px; font-weight: bold; color: #000080; margin-bottom: 8px;">🖼️ Galleria Fotografica del Progetto:</h4>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                         ${p.gallery.map(img => `
-                            <a href="${fixRetroAsset(img)}" target="_blank" title="Clicca per aprire a dimensione originale">
+                            <a href="${fixRetroAsset(img)}" target="_blank" rel="noopener noreferrer" title="Clicca per aprire a dimensione originale">
                                 <img src="${fixRetroAsset(img)}" style="max-height: 105px; max-width: 165px; object-fit: cover; border: 2px inset #808080; background: #fff;" alt="Screenshot">
                             </a>
                         `).join('')}
@@ -841,7 +844,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 ${(p.link && p.link !== '#') ? `
                     <div style="margin-top: 16px;">
-                        <a href="${p.link}" target="_blank" class="btn-win95" style="font-size: 12px;">🌐 Visita il Sito Ufficiale</a>
+                        <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn-win95" style="font-size: 12px;">🌐 Visita il Sito Ufficiale</a>
                     </div>
                 ` : ''}
             </div>
@@ -910,6 +913,13 @@ di rete private (Docker, Tailscale, VMware ESXi) e sicurezza della posta.
 ------------------------------------------------------------------------
 [ ESPERIENZE LAVORATIVE ]
 
+* 2026 — Freelance Web Designer & Developer
+  Villa Timea — Marsala (Sicilia)
+  - Sito web ufficiale multilingua (IT/EN/DE) zero-dipendenze per villa
+    panoramica vista Isole Egadi.
+  - Galleria interattiva zoom 3.5x, mappa Leaflet locale, 5 palette live
+    e canali di prenotazione diretta senza commissioni.
+
 * 2026 — IT Specialist
   Eyelink s.r.l. — Venezia
   - Progettazione e deploy dell'infrastruttura IT end-to-end per nave da
@@ -952,9 +962,9 @@ di rete private (Docker, Tailscale, VMware ESXi) e sicurezza della posta.
 ------------------------------------------------------------------------
 [ COMPETENZE TECNICHE PRINCIPALI ]
 
-- Frontend: React 18/19, Next.js, TypeScript, Swift, MapKit JS, GSAP, CSS3
-- Backend: Supabase, PostgreSQL, Node.js, Python, FastAPI, PHP, Laravel
-- DevOps & IT: Docker, Tailscale, WireGuard, VMware ESXi, Libraesva ESG
+- Frontend: React 19, Next.js 16 (PWA), TypeScript, Swift, MapKit JS 5, Leaflet, GSAP, Tailwind v4, i18n
+- Backend: Supabase, PostgreSQL, Cloudflare R2 (S3), Node.js, Python, FastAPI, PHP, Laravel
+- DevOps & IT: Docker, Tailscale, WireGuard, VMware ESXi, Libraesva ESG, Vercel & GitHub Pages
 - Strumenti: Git, GitHub CI/CD, Figma, Bash/Zsh Scripting
 
 ========================================================================
@@ -975,7 +985,7 @@ Percorso file: ../assets/CV.pdf
 
     function appendDosOutput(text) {
         if (!dosOutput) return;
-        dosOutput.innerHTML += text + '\n';
+        dosOutput.appendChild(document.createTextNode(text + '\n'));
         const term = document.getElementById('dosTerminal');
         if (term) term.scrollTop = term.scrollHeight;
     }
@@ -1039,21 +1049,16 @@ PROGETTI       <DIR>        04-10-95   1:10p
                         appendDosOutput('Avvio del Blocco Note in corso...');
                         openWindow('notepad');
                         break;
-                    case 'projects':
-                        appendDosOutput(`Progetti in archivio:
-  1. GUIDA TURISTICA APP      (Web App multilingua, Audio, PDF)
-  2. GESTIONE LAVORI VENEZIA  (iOS Swift, MapKit JS, Supabase)
-  3. VECCHIO PORTFOLIO        (HTML, CSS, JS, Firebase)
-  4. MATRIX VOIP NETWORK      (Docker, PBX, Tailscale, Element)
-  5. SITO PERSONALE ALPHA     (React, Tailwind)
-  6. SITO PERSONALE BETA      (Next.js, GSAP)
-Digita 'NETSCAPE' per visualizzare i case study completi con immagini.`);
+                    case 'projects': {
+                        const list = (window.PORTFOLIO_PROJECTS || []).map((p, i) => `  ${i + 1}. ${p.title.toUpperCase()}  (${(p.tags || []).join(', ')})`).join('\n');
+                        appendDosOutput(`Progetti in archivio:\n${list}\nDigita 'NETSCAPE' per visualizzare i case study completi con immagini.`);
                         break;
+                    }
                     case 'skills':
                         appendDosOutput(`Competenze Core:
-  - Frontend: React 19, Next.js, Swift, MapKit, Tailwind, GSAP
-  - Backend:  PostgreSQL, Supabase, Node.js, Python, FastAPI
-  - DevOps:   Docker, Tailscale Mesh, VMware ESXi, MailStore`);
+  - Frontend: React 19, Next.js 16 (PWA), Swift, MapKit JS 5, Leaflet, Tailwind v4, GSAP, i18n
+  - Backend:  PostgreSQL, Supabase, Cloudflare R2 (S3), Node.js, Python, FastAPI
+  - DevOps:   Docker, Tailscale Mesh, VMware ESXi, MailStore, Vercel & GitHub Pages`);
                         break;
                     case 'contact':
                         appendDosOutput(`Coordinate Telematiche:

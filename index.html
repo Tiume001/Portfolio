@@ -3,7 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mattia Scarpa — Portfolio</title>
+<title>Mattia Scarpa — Full-Stack Developer & IT Systems Specialist</title>
+<meta name="description" content="Portfolio personale di Mattia Scarpa — Full-Stack Developer, iOS Swift & IT Systems Specialist con base a Venezia. Progetti web, app mobile e infrastrutture DevOps.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://mattiascarpa.it/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mattiascarpa.it/">
+<meta property="og:title" content="Mattia Scarpa — Full-Stack Developer & IT Systems Specialist">
+<meta property="og:description" content="Siti web, applicazioni iOS native e infrastrutture IT ad alte prestazioni. Scopri i progetti selezionati e la Modalità 1995.">
+<meta property="og:image" content="https://mattiascarpa.it/assets/projects/tour-guide/cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mattia Scarpa — Portfolio">
+<meta name="twitter:description" content="Full-Stack Developer, Creative Technologist & IT Systems Specialist • Venice, IT.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23f5f5f5' stroke-opacity='0.2' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5f5f5' font-family='sans-serif' font-weight='800' font-size='24' letter-spacing='-1'%3EM.S%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,7 +52,9 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
     <div class="preloader-inner">
         <span class="preloader-text">M. SCARPA</span>
         <div class="preloader-progress-group">
-            <progress id="preloaderProgress" class="preloader-progress" value="0" max="100" aria-label="Avanzamento caricamento pagina"></progress>
+            <div id="preloaderProgress" class="preloader-progress-track" role="progressbar" aria-label="Avanzamento caricamento pagina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="preloaderProgressFill" class="preloader-progress-fill"></div>
+            </div>
             <div class="preloader-meta">
                 <span id="preloaderStatus" class="preloader-status" data-i18n="loader_init">Inizializzazione</span>
                 <span id="preloaderPercent" class="preloader-percent" aria-hidden="true">0%</span>
@@ -105,10 +119,10 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
 </div>
 
 <!-- Project Overlay -->
-<div id="projectOverlay" class="fixed inset-0 bg-bg flex flex-col h-[100dvh] overflow-hidden" style="display: none; z-index: 9999;">
+<div id="projectOverlay" class="fixed inset-0 bg-bg flex flex-col h-[100dvh] overflow-hidden" style="display: none; z-index: 9999;" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
     <div class="absolute top-0 left-0 right-0 p-6 md:p-10 flex justify-between items-center z-10 pointer-events-none">
         <div class="w-10"></div> <!-- spacer -->
-        <button id="closeOverlayBtn" class="w-12 h-12 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center pointer-events-auto transition-colors hoverable">
+        <button id="closeOverlayBtn" aria-label="Chiudi dettagli progetto" class="w-12 h-12 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center pointer-events-auto transition-colors hoverable">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
     </div>
@@ -142,7 +156,7 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
                     </div>
                     <div id="overlayLinkContainer">
                         <span class="text-[10px] uppercase tracking-[0.2em] text-text-ter block mb-2" data-i18n="modal_link">Link</span>
-                        <a id="overlayLink" href="#" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-medium text-xs tracking-wider uppercase hover:bg-white/90 transition-all shadow-lg hoverable">
+                        <a id="overlayLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-medium text-xs tracking-wider uppercase hover:bg-white/90 transition-all shadow-lg hoverable">
                             <span data-i18n="modal_visit">Visita il sito live</span>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </a>
@@ -172,8 +186,9 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
         </div>
     </div>
     
-    <div class="hidden md:flex items-center gap-8 lg:gap-10">
+    <div class="hidden md:flex items-center gap-7 lg:gap-9">
         <a href="#about" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_about">About</a>
+        <a href="#approach" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_approach">Approach</a>
         <a href="#work" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_work">Work</a>
         <a href="#skills" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_skills">Skills</a>
         <a href="#experience" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_experience">Experience</a>
@@ -295,7 +310,7 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
             Developer &bull; Creative Technologist &bull; Based in Venice, Italy
         </div>
     </div>
-    <div class="hero-object absolute right-[3%] md:right-[8%] lg:right-[14%] top-1/2 opacity-0" style="transform:translateY(-50%) scale(0.88)">
+    <div class="hero-object absolute right-[3%] md:right-[8%] lg:right-[14%] top-1/2 opacity-0">
         <div class="cube-scene">
             <div class="cube-orbit cube-orbit-1"></div>
             <div class="cube-orbit cube-orbit-2"></div>
@@ -322,43 +337,51 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
 <section class="py-6 md:py-8 border-t border-b border-white/[0.04] overflow-hidden">
     <div class="marquee-track">
         <div class="flex items-center gap-6 md:gap-10 px-3 md:px-5 whitespace-nowrap">
-            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">React</span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">React 19</span>
+            <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Next.js 16</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
             <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">TypeScript</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
-            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Next.js</span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Swift</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
-            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Node.js</span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">MapKit JS</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
-            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Python</span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Leaflet</span>
+            <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Supabase</span>
+            <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Cloudflare R2</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
             <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">PostgreSQL</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
-            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">AWS</span>
-            <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
             <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Docker</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
-            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">GraphQL</span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Tailscale</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
         </div>
         <div class="flex items-center gap-6 md:gap-10 px-3 md:px-5 whitespace-nowrap" aria-hidden="true">
-            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">React</span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">React 19</span>
+            <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Next.js 16</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
             <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">TypeScript</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
-            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Next.js</span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Swift</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
-            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Node.js</span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">MapKit JS</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
-            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Python</span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Leaflet</span>
+            <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Supabase</span>
+            <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Cloudflare R2</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
             <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">PostgreSQL</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
-            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">AWS</span>
-            <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
             <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Docker</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
-            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">GraphQL</span>
+            <span class="font-display font-bold text-sm md:text-lg tracking-tight text-text-sec/50">Tailscale</span>
             <span class="w-1 h-1 rounded-full bg-text-ter flex-shrink-0"></span>
         </div>
     </div>
@@ -430,17 +453,30 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
         </div>
         <div class="flex items-center gap-4">
             <button id="toggleProjectsBtn" class="group inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/10 text-text-sec hover:text-white text-xs tracking-wider uppercase transition-all duration-300 hoverable">
-                <span id="toggleProjectsText" data-i18n="work_toggle_all">Mostra tutti (6)</span>
+                <span id="toggleProjectsText" data-i18n="work_toggle_all">Mostra tutti (7)</span>
                 <svg id="toggleProjectsIcon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition-transform duration-300"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <span class="hidden md:block text-[10px] uppercase tracking-[0.2em] text-text-ter">2021 — 2026</span>
         </div>
     </div>
-    <div class="work-track pl-6 md:pl-10 lg:pl-16 pr-6 md:pr-10 lg:pr-16">
+    <div class="work-track pl-6 md:pl-10 lg:pl-16">
+        <div class="work-card hoverable" data-project-id="villa-timea">
+            <img src="assets/projects/villa-tom/cover.webp" alt="Villa Timea — Marsala" decoding="async" style="object-position: 50% 66%;">
+            <span class="work-card-cat">Web / Hospitality</span>
+            <a href="https://www.villatimea.it" target="_blank" rel="noopener noreferrer" class="work-card-external-link hoverable" onclick="event.stopPropagation();" title="Visita il sito live" aria-label="Visita il sito live Villa Timea">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+            <div class="work-card-overlay"></div>
+            <div class="work-card-info">
+                <h3 class="font-display font-bold text-lg md:text-2xl tracking-tight mb-1.5">Villa Timea — Marsala</h3>
+                <p class="text-text-sec text-xs md:text-sm">Sito ufficiale multilingua (IT/EN/DE) per villa panoramica vista Egadi: galleria zoom 3.5x, mappa Leaflet interattiva e prenotazione diretta.</p>
+                <div class="work-card-tags"><span class="work-card-tag">HTML5</span><span class="work-card-tag">CSS3</span><span class="work-card-tag">JavaScript</span><span class="work-card-tag">Leaflet</span><span class="work-card-tag">i18n</span></div>
+            </div>
+        </div>
         <div class="work-card hoverable" data-project-id="tour-guide">
-            <img src="assets/projects/tour-guide/cover.png" alt="Guida Turistica App" decoding="async">
+            <img src="assets/projects/tour-guide/cover.webp" alt="Guida Turistica App" decoding="async">
             <span class="work-card-cat">Web / Presentazione</span>
-            <a href="https://veniceguide.github.io" target="_blank" class="work-card-external-link hoverable" onclick="event.stopPropagation();" title="Visita il sito live">
+            <a href="https://veniceguide.github.io" target="_blank" rel="noopener noreferrer" class="work-card-external-link hoverable" onclick="event.stopPropagation();" title="Visita il sito live" aria-label="Visita il sito live Tourist Guide Website">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             </a>
             <div class="work-card-overlay"></div>
@@ -450,20 +486,20 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
                 <div class="work-card-tags"><span class="work-card-tag">HTML</span><span class="work-card-tag">CSS</span><span class="work-card-tag">JavaScript</span></div>
             </div>
         </div>
-        <div class="work-card hoverable" data-project-id="venezia-app">
-            <img src="assets/projects/venezia-app/newCover.png" alt="Gestione Lavori Venezia" decoding="async">
-            <span class="work-card-cat">iOS / Web App</span>
+        <div class="work-card hoverable" data-project-id="maritime-logistics">
+            <img src="assets/projects/venezia-app/rete-login.webp" alt="Gestionale Logistica Marittima" decoding="async" style="object-position: 50% 10%;">
+            <span class="work-card-cat">iOS / macOS / Web PWA</span>
             <div class="work-card-overlay"></div>
             <div class="work-card-info">
-                <h3 class="font-display font-bold text-lg md:text-2xl tracking-tight mb-1.5">Gestione Lavori Venezia</h3>
-                <p class="text-text-sec text-xs md:text-sm">App gestionale iOS whitelabel con mappa interattiva 3D per coordinare lavori e smaltimenti, basata su Swift, MapKit JS e Supabase.</p>
-                <div class="work-card-tags"><span class="work-card-tag">Swift</span><span class="work-card-tag">MapKit JS</span><span class="work-card-tag">Supabase</span><span class="work-card-tag">iOS</span></div>
+                <h3 class="font-display font-bold text-lg md:text-2xl tracking-tight mb-1.5">Gestionale Logistica Marittima</h3>
+                <p class="text-text-sec text-xs md:text-sm">Suite logistica multipiattaforma per lavori marittimi e terrestri (iOS/macOS nativo + Web App PWA Windows/Android) con MapKit JS 3D, navigatore canali Dijkstra, Supabase e Cloudflare R2.</p>
+                <div class="work-card-tags"><span class="work-card-tag">Next.js 16</span><span class="work-card-tag">Swift</span><span class="work-card-tag">MapKit JS</span><span class="work-card-tag">Supabase</span><span class="work-card-tag">Cloudflare R2</span></div>
             </div>
         </div>
         <div class="work-card work-card-extra hoverable" data-project-id="old-portfolio">
-            <img src="assets/projects/old-portfolio/card-cover.png" alt="Vecchio Portfolio" loading="lazy" decoding="async">
+            <img src="assets/projects/old-portfolio/card-cover.webp" alt="Vecchio Portfolio" loading="lazy" decoding="async">
             <span class="work-card-cat">Web / Portfolio</span>
-            <a href="https://webauth-38128.web.app" target="_blank" class="work-card-external-link hoverable" onclick="event.stopPropagation();" title="Visita il sito live">
+            <a href="https://webauth-38128.web.app" target="_blank" rel="noopener noreferrer" class="work-card-external-link hoverable" onclick="event.stopPropagation();" title="Visita il sito live" aria-label="Visita il sito live Vecchio Portfolio">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             </a>
             <div class="work-card-overlay"></div>
@@ -474,7 +510,7 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
             </div>
         </div>
         <div class="work-card work-card-extra hoverable" data-project-id="matrix-voip">
-            <img src="assets/projects/matrix-voip/cover.png" alt="Matrix VoIP Network" loading="lazy" decoding="async">
+            <img src="assets/projects/matrix-voip/cover.webp" alt="Matrix VoIP Network" loading="lazy" decoding="async">
             <span class="work-card-cat">DevOps / Networking</span>
             <div class="work-card-overlay"></div>
             <div class="work-card-info">
@@ -484,7 +520,7 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
             </div>
         </div>
         <div class="work-card work-card-extra hoverable" data-project-id="personal-alpha">
-            <img src="project_placeholder.png" alt="Progetto Personale 1" loading="lazy" decoding="async">
+            <img src="project_placeholder.svg" alt="Progetto Personale 1" loading="lazy" decoding="async">
             <span class="work-card-cat">Web / Personale</span>
             <div class="work-card-overlay"></div>
             <div class="work-card-info">
@@ -494,7 +530,7 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
             </div>
         </div>
         <div class="work-card work-card-extra hoverable" data-project-id="personal-beta">
-            <img src="project_placeholder.png" alt="Progetto Personale 2" loading="lazy" decoding="async">
+            <img src="project_placeholder.svg" alt="Progetto Personale 2" loading="lazy" decoding="async">
             <span class="work-card-cat">Web / Personale</span>
             <div class="work-card-overlay"></div>
             <div class="work-card-info">
@@ -503,7 +539,7 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
                 <div class="work-card-tags"><span class="work-card-tag">Next.js</span><span class="work-card-tag">GSAP</span></div>
             </div>
         </div>
-        <div class="w-6 flex-shrink-0"></div>
+        <div class="w-px md:w-4 lg:w-10 flex-shrink-0" aria-hidden="true"></div>
     </div>
     </div>
 </section>
@@ -535,55 +571,58 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
                     <!-- Tech Item: React / Next.js -->
                     <div class="group">
                         <div class="flex items-center justify-between mb-1.5">
-                            <h4 class="text-sm font-semibold text-text tracking-tight group-hover:text-emerald-300 transition-colors">React & Next.js Ecosystem</h4>
+                            <h4 class="text-sm font-semibold text-text tracking-tight group-hover:text-emerald-300 transition-colors">React 19 & Next.js 16 (PWA)</h4>
                             <span class="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white/5 border border-white/10 text-text-sec">Core Stack</span>
                         </div>
-                        <p class="text-xs text-text-sec/80 leading-relaxed" data-i18n="skills_bento1_react_desc">Sviluppo di SPA/SSR ad alte prestazioni, App Router, State Management reattivo e ottimizzazione Core Web Vitals.</p>
+                        <p class="text-xs text-text-sec/80 leading-relaxed" data-i18n="skills_bento1_react_desc">Sviluppo di Web App PWA e SPA/SSR ad alte prestazioni, App Router, State Management reattivo e ottimizzazione Core Web Vitals.</p>
                         <div class="flex flex-wrap gap-1.5 mt-2.5">
-                            <span class="skill-pill">React 18/19</span>
-                            <span class="skill-pill">Next.js</span>
+                            <span class="skill-pill">React 19</span>
+                            <span class="skill-pill">Next.js 16</span>
                             <span class="skill-pill">TypeScript</span>
-                            <span class="skill-pill">SSR / SSG</span>
-                            <span class="skill-pill">State Management</span>
+                            <span class="skill-pill">PWA</span>
+                            <span class="skill-pill">Framer Motion</span>
                         </div>
                         <span class="inline-flex items-center gap-1.5 text-[10.5px] text-emerald-400/90 mt-2 font-mono">
-                            <span class="opacity-60">↳</span> Tour Guide App • Portfolio Personale
+                            <span class="opacity-60">↳</span> Gestionale Logistica Marittima • Portfolio Personale
                         </span>
                     </div>
 
-                    <!-- Tech Item: Swift & MapKit -->
+                    <!-- Tech Item: Swift, MapKit & GIS Maps -->
                     <div class="pt-4 border-t border-white/5 group">
                         <div class="flex items-center justify-between mb-1.5">
-                            <h4 class="text-sm font-semibold text-text tracking-tight group-hover:text-emerald-300 transition-colors">Swift & MapKit JS</h4>
+                            <h4 class="text-sm font-semibold text-text tracking-tight group-hover:text-emerald-300 transition-colors">Swift, MapKit JS & Leaflet GIS</h4>
                             <span class="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white/5 border border-white/10 text-text-sec">Specialized</span>
                         </div>
-                        <p class="text-xs text-text-sec/80 leading-relaxed" data-i18n="skills_bento1_swift_desc">Sviluppo iOS nativo, gestione mappe geospaziali complesse con viste vettoriali/satellitari e scansione biometrica (Face ID).</p>
+                        <p class="text-xs text-text-sec/80 leading-relaxed" data-i18n="skills_bento1_swift_desc">Sviluppo iOS/macOS nativo e mappe geospaziali avanzate (Apple MapKit JS 5, Leaflet/OSM), routing multimodale live, telemetria e autenticazione biometrica.</p>
                         <div class="flex flex-wrap gap-1.5 mt-2.5">
-                            <span class="skill-pill">Swift</span>
-                            <span class="skill-pill">MapKit JS</span>
-                            <span class="skill-pill">iOS Native</span>
+                            <span class="skill-pill">Swift / iOS</span>
+                            <span class="skill-pill">MapKit JS 5</span>
+                            <span class="skill-pill">Leaflet / OSM</span>
+                            <span class="skill-pill">Live GPS Routing</span>
                             <span class="skill-pill">Biometric Auth</span>
-                            <span class="skill-pill">Geofencing</span>
                         </div>
                         <span class="inline-flex items-center gap-1.5 text-[10.5px] text-emerald-400/90 mt-2 font-mono">
-                            <span class="opacity-60">↳</span> Gestione Lavori Venezia (Whitelabel)
+                            <span class="opacity-60">↳</span> Gestionale Logistica Marittima • Villa Timea
                         </span>
                     </div>
 
                     <!-- Tech Item: UI Architecture -->
                     <div class="pt-4 border-t border-white/5 group">
                         <div class="flex items-center justify-between mb-1.5">
-                            <h4 class="text-sm font-semibold text-text tracking-tight group-hover:text-emerald-300 transition-colors">Modern UI & Motion Design</h4>
+                            <h4 class="text-sm font-semibold text-text tracking-tight group-hover:text-emerald-300 transition-colors">Modern UI, Motion & i18n</h4>
                             <span class="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white/5 border border-white/10 text-text-sec">Production</span>
                         </div>
-                        <p class="text-xs text-text-sec/80 leading-relaxed" data-i18n="skills_bento1_ui_desc">Design system atomici, CSS performante zero-runtime, micro-animazioni fluide a 60fps con GSAP e accessibilità.</p>
+                        <p class="text-xs text-text-sec/80 leading-relaxed" data-i18n="skills_bento1_ui_desc">Design system multi-tema, siti multilingua (i18n) zero-dipendenze, micro-animazioni 60/120fps con GSAP/Lenis, gallerie zoom e accessibilità.</p>
                         <div class="flex flex-wrap gap-1.5 mt-2.5">
-                            <span class="skill-pill">Tailwind CSS</span>
-                            <span class="skill-pill">GSAP Motion</span>
-                            <span class="skill-pill">Vanilla CSS</span>
-                            <span class="skill-pill">Responsive Design</span>
-                            <span class="skill-pill">A11y</span>
+                            <span class="skill-pill">Tailwind CSS v4</span>
+                            <span class="skill-pill">GSAP & Lenis</span>
+                            <span class="skill-pill">Vanilla JS / CSS</span>
+                            <span class="skill-pill">Multi-Language i18n</span>
+                            <span class="skill-pill">A11y & SEO</span>
                         </div>
+                        <span class="inline-flex items-center gap-1.5 text-[10.5px] text-emerald-400/90 mt-2 font-mono">
+                            <span class="opacity-60">↳</span> Villa Timea • Tour Guide App • Portfolio Personale
+                        </span>
                     </div>
                 </div>
             </div>
@@ -606,22 +645,23 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
                 </div>
 
                 <div class="space-y-5">
-                    <!-- Tech Item: Supabase & PostgreSQL -->
+                    <!-- Tech Item: Supabase, PostgreSQL & Cloudflare R2 -->
                     <div class="group">
                         <div class="flex items-center justify-between mb-1.5">
-                            <h4 class="text-sm font-semibold text-text tracking-tight group-hover:text-cyan-300 transition-colors">Supabase & PostgreSQL</h4>
+                            <h4 class="text-sm font-semibold text-text tracking-tight group-hover:text-cyan-300 transition-colors">Supabase, PostgreSQL & Cloudflare R2</h4>
                             <span class="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white/5 border border-white/10 text-text-sec">Core Backend</span>
                         </div>
-                        <p class="text-xs text-text-sec/80 leading-relaxed" data-i18n="skills_bento2_supa_desc">Modellazione schemi relazionali, politiche di sicurezza Row-Level Security (RLS), trigger e sincronizzazione real-time.</p>
+                        <p class="text-xs text-text-sec/80 leading-relaxed" data-i18n="skills_bento2_supa_desc">Modellazione schemi relazionali, politiche Row-Level Security (RLS), sincronizzazione real-time e Object Storage S3 su Cloudflare R2 con Presigned URL.</p>
                         <div class="flex flex-wrap gap-1.5 mt-2.5">
                             <span class="skill-pill">PostgreSQL</span>
                             <span class="skill-pill">Supabase BaaS</span>
+                            <span class="skill-pill">Cloudflare R2 (S3)</span>
                             <span class="skill-pill">RLS Policies</span>
                             <span class="skill-pill">Realtime Data</span>
                             <span class="skill-pill">Auth Management</span>
                         </div>
                         <span class="inline-flex items-center gap-1.5 text-[10.5px] text-cyan-400/90 mt-2 font-mono">
-                            <span class="opacity-60">↳</span> Gestione Lavori Venezia (Multi-tenant)
+                            <span class="opacity-60">↳</span> Gestionale Logistica Marittima (Multi-ruolo)
                         </span>
                     </div>
 
@@ -783,6 +823,7 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
                         <div class="flex flex-wrap gap-1.5 mt-2.5">
                             <span class="skill-pill">Anthropic Claude API</span>
                             <span class="skill-pill">Prompt Engineering</span>
+                            <span class="skill-pill">Vercel & GitHub Pages</span>
                             <span class="skill-pill">Git / GitHub</span>
                             <span class="skill-pill">Figma UI</span>
                         </div>
@@ -814,18 +855,18 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
                             <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M13.8 2.5L8.5 21.5h3.2l1.1-4.2h5.1l1.1 4.2h3.3L15.9 2.5h-2.1zm1.7 5.6l1.8 6.7h-3.6l1.8-6.7zM3 21.5h3.2L11.5 2.5H8.3L3 21.5z"/></svg>
                             Anthropic
                         </span>
-                        <span class="text-[10px] text-text-ter tracking-wider uppercase">2 Certificati</span>
+                        <span class="text-[10px] text-text-ter tracking-wider uppercase" data-i18n="certs_count_2">2 Certificati</span>
                     </div>
                     <h4 class="font-display font-bold text-base md:text-lg text-text mb-1.5" data-i18n="certs_anthropic_title">Anthropic AI & Claude Certificates</h4>
                     <p class="text-text-sec text-xs leading-relaxed mb-5" data-i18n="certs_anthropic_desc">Attestati ufficiali sullo sviluppo di soluzioni AI, prompt engineering e integrazione dei modelli di Anthropic.</p>
                 </div>
                 
                 <div class="pt-3.5 border-t border-white/5 flex flex-wrap gap-2">
-                    <a href="assets/certificates/Anthropic.pdf" target="_blank" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
+                    <a href="assets/certificates/Anthropic.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                         <span data-i18n="certs_cert_1">Attestato I</span>
                     </a>
-                    <a href="assets/certificates/Anthropic2.pdf" target="_blank" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
+                    <a href="assets/certificates/Anthropic2.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                         <span data-i18n="certs_cert_2">Attestato II</span>
                     </a>
@@ -840,22 +881,22 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
                             <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L1.5 6v12L12 24l10.5-6V6L12 0zm-1.2 16.5H8.7V7.5h2.1v3.3h2.4V7.5h2.1v9h-2.1v-3.6h-2.4v3.6z"/></svg>
                             HackerRank
                         </span>
-                        <span class="text-[10px] text-text-ter tracking-wider uppercase">3 Certificati</span>
+                        <span class="text-[10px] text-text-ter tracking-wider uppercase" data-i18n="certs_count_3">3 Certificati</span>
                     </div>
                     <h4 class="font-display font-bold text-base md:text-lg text-text mb-1.5" data-i18n="certs_hackerrank_title">HackerRank Skill Certifications</h4>
                     <p class="text-text-sec text-xs leading-relaxed mb-5" data-i18n="certs_hackerrank_desc">Valutazioni ufficiali sulle competenze tecniche di programmazione in JavaScript, CSS3 e Python.</p>
                 </div>
                 
                 <div class="pt-3.5 border-t border-white/5 flex flex-wrap gap-2">
-                    <a href="assets/certificates/js_hr.pdf" target="_blank" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
+                    <a href="assets/certificates/js_hr.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                         <span>JavaScript</span>
                     </a>
-                    <a href="assets/certificates/css_hr.pdf" target="_blank" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
+                    <a href="assets/certificates/css_hr.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                         <span>CSS3</span>
                     </a>
-                    <a href="assets/certificates/py_hr.pdf" target="_blank" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
+                    <a href="assets/certificates/py_hr.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                         <span>Python</span>
                     </a>
@@ -870,18 +911,18 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
                             <svg class="w-3.5 h-3.5 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                             Aulab
                         </span>
-                        <span class="text-[10px] text-text-ter tracking-wider uppercase">2 Attestati</span>
+                        <span class="text-[10px] text-text-ter tracking-wider uppercase" data-i18n="certs_count_2_att">2 Attestati</span>
                     </div>
                     <h4 class="font-display font-bold text-base md:text-lg text-text mb-1.5" data-i18n="certs_aulab_title">Aulab Hackademy Attestati</h4>
                     <p class="text-text-sec text-xs leading-relaxed mb-5" data-i18n="certs_aulab_desc">Attestati di completamento e specializzazione nel percorso Full-Stack Web Development.</p>
                 </div>
                 
                 <div class="pt-3.5 border-t border-white/5 flex flex-wrap gap-2">
-                    <a href="assets/certificates/aulab.pdf" target="_blank" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
+                    <a href="assets/certificates/aulab.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                         <span data-i18n="certs_cert_1">Attestato I</span>
                     </a>
-                    <a href="assets/certificates/aulab2.pdf" target="_blank" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
+                    <a href="assets/certificates/aulab2.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                         <span data-i18n="certs_cert_2">Attestato II</span>
                     </a>
@@ -896,14 +937,14 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
                             <svg class="w-3.5 h-3.5 text-blue-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 1022 12 10 10 0 0012 2zm0 14a4 4 0 114-4 4 4 0 01-4 4z"/></svg>
                             Coursera
                         </span>
-                        <span class="text-[10px] text-text-ter tracking-wider uppercase">Verificato</span>
+                        <span class="text-[10px] text-text-ter tracking-wider uppercase" data-i18n="certs_verified">Verificato</span>
                     </div>
                     <h4 class="font-display font-bold text-base md:text-lg text-text mb-1.5" data-i18n="certs_coursera_title">Coursera Project Certificate</h4>
                     <p class="text-text-sec text-xs leading-relaxed mb-5" data-i18n="certs_coursera_desc">Certificazione di progetto pratico autorizzata da Coursera Project Network per lo sviluppo su WordPress.</p>
                 </div>
                 
                 <div class="pt-3.5 border-t border-white/5 flex items-center gap-2">
-                    <a href="assets/certificates/coursera.pdf" target="_blank" class="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
+                    <a href="assets/certificates/coursera.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-white/5 hover:bg-white/15 text-text text-xs transition-colors border border-white/10 hoverable">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                         <span data-i18n="certs_view_pdf">Vedi PDF</span>
                     </a>
@@ -927,18 +968,25 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
         <div class="timeline-entry pl-8 md:pl-12 pb-14 md:pb-16 relative">
             <div class="timeline-dot"></div>
             <span class="text-[10px] uppercase tracking-[0.2em] text-text-ter">2026</span>
-            <h3 class="font-display font-bold text-lg md:text-xl tracking-tight mt-1.5 mb-0.5" data-i18n="exp_1_role">IT specialist</h3>
-            <p class="text-text-sec text-sm">Eyelink s.r.l. — Venice</p>
-            <p class="text-text-sec/50 text-sm mt-2.5 leading-relaxed" data-i18n="exp_1_desc">Designed and deployed the end-to-end IT infrastructure for a maritime vessel. Built robust server networks from scratch and engineered high-availability networking solutions tailored for a complex, isolated environment.</p>
+            <h3 class="font-display font-bold text-lg md:text-xl tracking-tight mt-1.5 mb-0.5" data-i18n="exp_0_role">Freelance Web Designer & Developer</h3>
+            <p class="text-text-sec text-sm">Villa Timea — Marsala, Sicily</p>
+            <p class="text-text-sec/50 text-sm mt-2.5 leading-relaxed" data-i18n="exp_0_desc">Progettazione e sviluppo del sito web ufficiale per una villa panoramica vista Isole Egadi. Architettura multilingua (IT/EN/DE) zero-dipendenze, galleria interattiva con zoom 3.5x, mappa Leaflet locale, 5 palette cromatiche live e prenotazione diretta senza commissioni.</p>
         </div>
         <div class="timeline-entry pl-8 md:pl-12 pb-14 md:pb-16 relative">
             <div class="timeline-dot"></div>
             <span class="text-[10px] uppercase tracking-[0.2em] text-text-ter">2026</span>
-            <h3 class="font-display font-bold text-lg md:text-xl tracking-tight mt-1.5 mb-0.5" data-i18n="exp_2_role">Freelance Frontend Developer</h3>
-            <p class="text-text-sec text-sm">Tour Guide Business — Venice</p>
-            <p class="text-text-sec/50 text-sm mt-2.5 leading-relaxed" data-i18n="exp_2_desc">Designed and developed a custom website for a local tour guide business in Venice. Managed the complete frontend lifecycle, focusing on responsive design, performance optimization, and translating real client requirements into an engaging digital experience.</p>
+            <h3 class="font-display font-bold text-lg md:text-xl tracking-tight mt-1.5 mb-0.5" data-i18n="exp_1_role">IT Specialist</h3>
+            <p class="text-text-sec text-sm">Eyelink s.r.l. — Venice</p>
+            <p class="text-text-sec/50 text-sm mt-2.5 leading-relaxed" data-i18n="exp_1_desc">Designed and deployed the end-to-end IT infrastructure for a maritime vessel. Built robust server networks from scratch and engineered high-availability networking solutions tailored for a complex, isolated environment.</p>
         </div>
         <div id="extraExperience" class="extra-experience-wrapper">
+            <div class="timeline-entry pl-8 md:pl-12 pb-14 md:pb-16 relative">
+                <div class="timeline-dot"></div>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-text-ter">2026</span>
+                <h3 class="font-display font-bold text-lg md:text-xl tracking-tight mt-1.5 mb-0.5" data-i18n="exp_2_role">Freelance Frontend Developer</h3>
+                <p class="text-text-sec text-sm">Tour Guide Business — Venice</p>
+                <p class="text-text-sec/50 text-sm mt-2.5 leading-relaxed" data-i18n="exp_2_desc">Designed and developed a custom website for a local tour guide business in Venice. Managed the complete frontend lifecycle, focusing on responsive design, performance optimization, and translating real client requirements into an engaging digital experience.</p>
+            </div>
             <div class="timeline-entry pl-8 md:pl-12 pb-14 md:pb-16 relative">
                 <div class="timeline-dot"></div>
                 <span class="text-[10px] uppercase tracking-[0.2em] text-text-ter">2023 — 2026</span>
@@ -956,7 +1004,7 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
         </div>
         <div class="mt-4 pl-8 md:pl-12">
             <button id="toggleExperienceBtn" class="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/10 text-text-sec hover:text-white text-xs tracking-wider uppercase transition-all duration-300 hoverable">
-                <span id="toggleExpText" data-i18n="experience_toggle_all">Mostra tutte le esperienze (4)</span>
+                <span id="toggleExpText" data-i18n="experience_toggle_all">Mostra tutte le esperienze (5)</span>
                 <svg id="toggleExpIcon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition-transform duration-300"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
         </div>
@@ -1114,8 +1162,8 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
 </footer>
 
 <!-- Global Lightbox -->
-<div id="globalLightbox" class="fixed inset-0 z-[10000] flex items-center justify-center bg-bg/95 backdrop-blur-xl opacity-0 pointer-events-none transition-opacity duration-500">
-    <button id="closeLightboxBtn" class="absolute top-6 right-6 md:top-10 md:right-10 w-10 h-10 md:w-12 md:h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-text hover:bg-white/10 transition-colors z-[10001] hoverable">
+<div id="globalLightbox" role="dialog" aria-modal="true" aria-label="Anteprima immagine ingrandita" class="fixed inset-0 z-[10000] flex items-center justify-center bg-bg/95 backdrop-blur-xl opacity-0 pointer-events-none transition-opacity duration-500">
+    <button id="closeLightboxBtn" aria-label="Chiudi anteprima immagine" class="absolute top-6 right-6 md:top-10 md:right-10 w-10 h-10 md:w-12 md:h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-text hover:bg-white/10 transition-colors z-[10001] hoverable">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
     <div class="lightbox-content-wrapper relative w-full h-full p-4 md:p-12 flex items-center justify-center">

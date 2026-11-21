@@ -148,18 +148,18 @@ const TRANSLATIONS = {
         approach_s4_desc: "L'ultimo 10% fa tutta la differenza. Ottimizzo le performance, rifinisco le micro-interazioni e curo ogni minimo dettaglio prima del rilascio.",
         work_label: "( Selected Work )",
         work_title: "Featured Projects",
-        work_toggle_all: "Mostra tutti (6)",
+        work_toggle_all: "Mostra tutti (7)",
         work_toggle_less: "Mostra meno",
         skills_label: "( Tech Stack )",
         skills_title: "Skills & Tools",
         skills_bento1_title: "Frontend & Mobile",
         skills_bento1_sub: "Client-Side Engineering",
-        skills_bento1_react_desc: "Sviluppo di SPA/SSR ad alte prestazioni, App Router, State Management reattivo e ottimizzazione Core Web Vitals.",
-        skills_bento1_swift_desc: "Sviluppo iOS nativo, gestione mappe geospaziali complesse con viste vettoriali/satellitari e scansione biometrica (Face ID).",
-        skills_bento1_ui_desc: "Design system atomici, CSS performante zero-runtime, micro-animazioni fluide a 60fps con GSAP e accessibilità.",
+        skills_bento1_react_desc: "Sviluppo di Web App PWA e SPA/SSR ad alte prestazioni, App Router, State Management reattivo e ottimizzazione Core Web Vitals.",
+        skills_bento1_swift_desc: "Sviluppo iOS/macOS nativo e mappe geospaziali avanzate (Apple MapKit JS 5, Leaflet/OSM), routing multimodale live, telemetria e autenticazione biometrica.",
+        skills_bento1_ui_desc: "Design system multi-tema, siti multilingua (i18n) zero-dipendenze, micro-animazioni 60/120fps con GSAP/Lenis, gallerie zoom e accessibilità.",
         skills_bento2_title: "Backend & Data",
         skills_bento2_sub: "Storage, API & Cloud BaaS",
-        skills_bento2_supa_desc: "Modellazione schemi relazionali, politiche di sicurezza Row-Level Security (RLS), trigger e sincronizzazione real-time.",
+        skills_bento2_supa_desc: "Modellazione schemi relazionali, politiche Row-Level Security (RLS), sincronizzazione real-time e Object Storage S3 su Cloudflare R2 con Presigned URL.",
         skills_bento2_node_desc: "Microservizi asincroni, REST API e automazione di parser per importazione e geocodifica di dataset complessi (Excel/JSON).",
         skills_bento2_php_desc: "Architettura MVC, gestione middleware, routing avanzato e persistenza con Eloquent ORM.",
         skills_bento3_title: "Enterprise IT & Virtualization",
@@ -185,11 +185,17 @@ const TRANSLATIONS = {
         certs_view_pdf: "Vedi PDF",
         certs_cert_1: "Attestato I",
         certs_cert_2: "Attestato II",
+        certs_count_2: "2 Certificati",
+        certs_count_3: "3 Certificati",
+        certs_count_2_att: "2 Attestati",
+        certs_verified: "Verificato",
         experience_label: "( Experience )",
         experience_title: "Where I've Worked",
-        experience_toggle_all: "Mostra tutte le esperienze (4)",
+        experience_toggle_all: "Mostra tutte le esperienze (5)",
         experience_toggle_less: "Mostra meno",
-        exp_1_role: "IT specialist",
+        exp_0_role: "Freelance Web Designer & Developer",
+        exp_0_desc: "Progettazione e sviluppo del sito web ufficiale per una villa panoramica vista Isole Egadi. Architettura multilingua (IT/EN/DE) zero-dipendenze, galleria interattiva con zoom 3.5x, mappa Leaflet locale, 5 palette cromatiche live e prenotazione diretta senza commissioni.",
+        exp_1_role: "IT Specialist",
         exp_1_desc: "Progettazione e deploy dell'infrastruttura IT end-to-end per una nave da trasporto marittimo. Creazione da zero di reti server ad alta affidabilità per un ambiente complesso e isolato.",
         exp_2_role: "Freelance Frontend Developer",
         exp_2_desc: "Progettazione e sviluppo di una web app su misura per un'attività di guide turistiche a Venezia. Gestione del ciclo frontend completo: design reattivo, performance elevate e audio offline.",
@@ -259,18 +265,18 @@ const TRANSLATIONS = {
         approach_s4_desc: "The last 10% makes all the difference. I optimize performance, polish interactions, and ensure every detail meets the highest standard before delivery.",
         work_label: "( Selected Work )",
         work_title: "Featured Projects",
-        work_toggle_all: "Show all (6)",
+        work_toggle_all: "Show all (7)",
         work_toggle_less: "Show less",
         skills_label: "( Tech Stack )",
         skills_title: "Skills & Tools",
         skills_bento1_title: "Frontend & Mobile",
         skills_bento1_sub: "Client-Side Engineering",
-        skills_bento1_react_desc: "High-performance SPA/SSR development, Next.js App Router, reactive state management, and Core Web Vitals optimization.",
-        skills_bento1_swift_desc: "Native iOS development, complex geospatial map integration with vector/satellite views, and biometric authentication (Face ID).",
-        skills_bento1_ui_desc: "Atomic design systems, high-performance zero-runtime CSS, smooth 60fps micro-interactions with GSAP, and accessibility.",
+        skills_bento1_react_desc: "High-performance PWA & SPA/SSR development, Next.js 16 App Router, reactive state management, and Core Web Vitals optimization.",
+        skills_bento1_swift_desc: "Native iOS/macOS engineering and advanced geospatial mapping (Apple MapKit JS 5, Leaflet/OSM), live multimodal routing, telemetry, and biometric auth.",
+        skills_bento1_ui_desc: "Multi-theme design systems, zero-dependency multilingual (i18n) sites, 60/120fps GSAP/Lenis motion choreography, zoom galleries, and accessibility.",
         skills_bento2_title: "Backend & Data",
         skills_bento2_sub: "Storage, API & Cloud BaaS",
-        skills_bento2_supa_desc: "Relational schema modeling, Row-Level Security (RLS) policies, database triggers, and real-time data sync.",
+        skills_bento2_supa_desc: "Relational schema modeling, Row-Level Security (RLS) policies, real-time sync, and S3-compatible object storage on Cloudflare R2 with presigned URLs.",
         skills_bento2_node_desc: "Asynchronous microservices, REST APIs, and automated parsing tools for importing and geocoding complex datasets.",
         skills_bento2_php_desc: "MVC architecture, middleware handling, advanced routing, and database persistence with Eloquent ORM.",
         skills_bento3_title: "Enterprise IT & Virtualization",
@@ -296,10 +302,16 @@ const TRANSLATIONS = {
         certs_view_pdf: "View PDF",
         certs_cert_1: "Certificate I",
         certs_cert_2: "Certificate II",
+        certs_count_2: "2 Certificates",
+        certs_count_3: "3 Certificates",
+        certs_count_2_att: "2 Certificates",
+        certs_verified: "Verified",
         experience_label: "( Experience )",
         experience_title: "Where I've Worked",
-        experience_toggle_all: "Show all experiences (4)",
+        experience_toggle_all: "Show all experiences (5)",
         experience_toggle_less: "Show less",
+        exp_0_role: "Freelance Web Designer & Developer",
+        exp_0_desc: "Designed and developed the official website for a panoramic Sicilian villa overlooking the Egadi Islands. Built a zero-dependency trilingual (IT/EN/DE) architecture featuring a 3.5x interactive zoom gallery, locally hosted Leaflet map, 5 live color palettes, and zero-commission direct booking.",
         exp_1_role: "IT Specialist",
         exp_1_desc: "Designed and deployed the end-to-end IT infrastructure for a maritime vessel. Built robust server networks from scratch and engineered high-availability networking solutions tailored for a complex, isolated environment.",
         exp_2_role: "Freelance Frontend Developer",
@@ -370,18 +382,18 @@ const TRANSLATIONS = {
         approach_s4_desc: "El último 10% marca toda la diferencia. Optimizo el rendimiento, pulo las interacciones y cuido cada detalle antes del lanzamiento.",
         work_label: "( Proyectos Seleccionados )",
         work_title: "Proyectos Destacados",
-        work_toggle_all: "Mostrar todos (6)",
+        work_toggle_all: "Mostrar todos (7)",
         work_toggle_less: "Mostrar menos",
         skills_label: "( Stack Tecnológico )",
         skills_title: "Habilidades & Herramientas",
         skills_bento1_title: "Frontend & Mobile",
         skills_bento1_sub: "Ingeniería Client-Side",
-        skills_bento1_react_desc: "Desarrollo de SPA/SSR de alto rendimiento, App Router, gestión de estado reactiva y optimización de Core Web Vitals.",
-        skills_bento1_swift_desc: "Desarrollo nativo para iOS, mapas geoespaciales complejos con vistas vectoriales/satelitales y autenticación biométrica (Face ID).",
-        skills_bento1_ui_desc: "Sistemas de diseño atómico, CSS de alto rendimiento zero-runtime, microanimaciones fluidas a 60fps con GSAP y accesibilidad.",
+        skills_bento1_react_desc: "Desarrollo de Web Apps PWA y SPA/SSR de alto rendimiento, Next.js 16 App Router, gestión de estado reactiva y optimización de Core Web Vitals.",
+        skills_bento1_swift_desc: "Desarrollo nativo iOS/macOS y mapas geoespaciales avanzados (Apple MapKit JS 5, Leaflet/OSM), rutas multimodales en vivo, telemetría y autenticación biométrica.",
+        skills_bento1_ui_desc: "Sistemas de diseño multitema, sitios multilingües (i18n) sin dependencias, animaciones a 60/120fps con GSAP/Lenis, galerías con zoom y accesibilidad.",
         skills_bento2_title: "Backend & Datos",
         skills_bento2_sub: "Almacenamiento, API & Cloud BaaS",
-        skills_bento2_supa_desc: "Modelado de esquemas relacionales, políticas Row-Level Security (RLS), disparadores y sincronización en tiempo real.",
+        skills_bento2_supa_desc: "Modelado de esquemas relacionales, políticas Row-Level Security (RLS), sincronización en tiempo real y Object Storage S3 en Cloudflare R2 con URLs prefirmadas.",
         skills_bento2_node_desc: "Microservicios asíncronos, APIs REST y herramientas automáticas para importación y geocodificación de datos complejos (Excel/JSON).",
         skills_bento2_php_desc: "Arquitectura MVC, gestión de middleware, enrutamiento avanzado y persistencia con Eloquent ORM.",
         skills_bento3_title: "IT Empresarial & Virtualización",
@@ -407,10 +419,16 @@ const TRANSLATIONS = {
         certs_view_pdf: "Ver PDF",
         certs_cert_1: "Certificado I",
         certs_cert_2: "Certificado II",
+        certs_count_2: "2 Certificados",
+        certs_count_3: "3 Certificados",
+        certs_count_2_att: "2 Certificados",
+        certs_verified: "Verificado",
         experience_label: "( Experiencia )",
         experience_title: "Dónde He Trabajado",
-        experience_toggle_all: "Mostrar todas las experiencias (4)",
+        experience_toggle_all: "Mostrar todas las experiencias (5)",
         experience_toggle_less: "Mostrar menos",
+        exp_0_role: "Diseñador y Desarrollador Web Freelance",
+        exp_0_desc: "Diseño y desarrollo del sitio web oficial de una villa panorámica con vistas a las Islas Egadi en Sicilia. Arquitectura trilingüe (IT/EN/DE) sin dependencias, galería interactiva con zoom 3.5x, mapa Leaflet local, 5 paletas cromáticas en vivo y reserva directa sin comisiones.",
         exp_1_role: "Especialista en TI",
         exp_1_desc: "Diseño y despliegue de la infraestructura de TI integral para una embarcación marítima. Creación desde cero de redes de servidores robustas y soluciones de alta disponibilidad para un entorno aislado.",
         exp_2_role: "Desarrollador Frontend Freelance",
@@ -597,7 +615,8 @@ function updateWorkCardsLanguage() {
     const projectsData = (typeof window !== 'undefined' && window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
     const wCards = document.querySelectorAll('.work-card');
     wCards.forEach((card, index) => {
-        const raw = projectsData[index];
+        const pid = card.getAttribute('data-project-id');
+        const raw = (pid && projectsData.find(p => p.id === pid)) || projectsData[index];
         if (!raw) return;
         const localized = (window.getProjectLocalized) ? window.getProjectLocalized(raw, currentLang) : raw;
         const catEl = card.querySelector('.work-card-cat');
@@ -620,7 +639,12 @@ function updateVeniceTime() {
             hour: '2-digit',
             minute: '2-digit'
         });
-        el.textContent = `Venice, IT • ${timeStr} CET`;
+        const tzPart = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/Rome',
+            timeZoneName: 'short'
+        }).formatToParts(now).find(p => p.type === 'timeZoneName');
+        const tzLabel = (tzPart && tzPart.value) ? tzPart.value : 'CET';
+        el.textContent = `Venice, IT • ${timeStr} ${tzLabel}`;
     } catch(e) {}
 }
 updateVeniceTime();
@@ -628,9 +652,10 @@ setInterval(updateVeniceTime, 30000);
 
 // ==================== 3. LENIS SMOOTH SCROLL ====================
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const lenisInstance = new Lenis({
-    lerp: 0.085,
+    lerp: 0.09,
     smoothWheel: true,
     wheelMultiplier: 1.0,
     touchMultiplier: 1.0,
@@ -644,70 +669,97 @@ lenisInstance.stop();
 
 lenisInstance.on('scroll', ScrollTrigger.update);
 
-// Sincronizzazione precisa tra Lenis e GSAP Ticker
+// Sincronizzazione precisa tra Lenis e GSAP Ticker senza lag smoothing (evita scatti)
 gsap.ticker.add((time) => {
     lenisInstance.raf(time * 1000);
+});
+gsap.ticker.lagSmoothing(0);
+
+// Scorrimento fluido tramite Lenis per tutti i link interni (#about, #work, ecc.)
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+        const href = anchor.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        lenisInstance.scrollTo(target, {
+            duration: 1.25,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+        });
+    });
 });
 
 // ==================== 4. CURSOR & AMBIENT SPOTLIGHT ====================
 const techCursor = document.querySelector('.tech-cursor');
 const ambientGlow = document.getElementById('ambientGlow');
+const isFinePointer = Boolean(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
 
 let mouseX = window.innerWidth / 2;
 let mouseY = window.innerHeight / 2;
 let glowX = mouseX;
 let glowY = mouseY;
-let lastGlowRenderX = -1;
-let lastGlowRenderY = -1;
+let glowRafId = null;
 
-document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-
-    if (techCursor) {
-        techCursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-    }
-});
-
-// Smooth compositor-only RAF interpolation for ambient background light
 function animateAmbientGlow() {
-    if (ambientGlow && heroRevealed) {
-        glowX += (mouseX - glowX) * 0.06;
-        glowY += (mouseY - glowY) * 0.06;
-        if (Math.abs(glowX - lastGlowRenderX) > 0.15 || Math.abs(glowY - lastGlowRenderY) > 0.15) {
-            lastGlowRenderX = glowX;
-            lastGlowRenderY = glowY;
-            ambientGlow.style.transform = `translate3d(${glowX.toFixed(1)}px, ${glowY.toFixed(1)}px, 0) translate(-50%, -50%)`;
-        }
+    if (!ambientGlow || !heroRevealed) {
+        glowRafId = null;
+        return;
     }
-    requestAnimationFrame(animateAmbientGlow);
-}
-requestAnimationFrame(animateAmbientGlow);
+    const dx = mouseX - glowX;
+    const dy = mouseY - glowY;
+    glowX += dx * 0.08;
+    glowY += dy * 0.08;
+    ambientGlow.style.transform = `translate3d(${glowX.toFixed(1)}px, ${glowY.toFixed(1)}px, 0) translate(-50%, -50%)`;
 
-// Spotlight Mouse-tracking on Bento & Work Cards
+    if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) {
+        glowRafId = requestAnimationFrame(animateAmbientGlow);
+    } else {
+        glowRafId = null;
+    }
+}
+
+if (isFinePointer) {
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        if (techCursor) {
+            techCursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+        }
+        if (ambientGlow && heroRevealed && !glowRafId) {
+            glowRafId = requestAnimationFrame(animateAmbientGlow);
+        }
+    }, { passive: true });
+} else {
+    if (techCursor) techCursor.style.display = 'none';
+    document.body.style.cursor = 'auto';
+}
+
+// Spotlight Mouse-tracking on Bento & Work Cards (idempotente, nessun listener duplicato)
 function initSpotlightCards() {
+    if (!isFinePointer) return;
     const cards = document.querySelectorAll('.skill-bento-card, .work-card, .cert-card');
     cards.forEach(card => {
+        if (card.dataset.spotlightBound === '1') return;
+        card.dataset.spotlightBound = '1';
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
             card.style.setProperty('--mouse-x', `${x}px`);
             card.style.setProperty('--mouse-y', `${y}px`);
-        });
+        }, { passive: true });
     });
 }
 initSpotlightCards();
 
 // Cursor Hover Effects
-document.querySelectorAll('.hoverable, a, button, .lightbox-image, .work-card').forEach(el => {
-    el.addEventListener('mouseenter', () => { if (techCursor) techCursor.classList.add('hovering'); });
-    el.addEventListener('mouseleave', () => { if (techCursor) techCursor.classList.remove('hovering'); });
-});
-
-if ('ontouchstart' in window) {
-    if (techCursor) techCursor.style.display = 'none';
-    document.body.style.cursor = 'auto';
+if (isFinePointer && techCursor) {
+    document.querySelectorAll('.hoverable, a, button, .lightbox-image, .work-card').forEach(el => {
+        el.addEventListener('mouseenter', () => { techCursor.classList.add('hovering'); });
+        el.addEventListener('mouseleave', () => { techCursor.classList.remove('hovering'); });
+    });
 }
 
 // ==================== 5. SCROLL PROGRESS ====================
@@ -742,7 +794,8 @@ const navBar = document.querySelector('.nav-bar');
 if (navBar) {
     ScrollTrigger.create({
         start: 50,
-        onUpdate: self => navBar.classList.toggle('scrolled', self.progress > 0)
+        onEnter: () => navBar.classList.add('scrolled'),
+        onLeaveBack: () => navBar.classList.remove('scrolled')
     });
 }
 
@@ -941,11 +994,35 @@ function nextFrames(count = 2) {
     });
 }
 
+let heroParallaxInitialized = false;
+function initHeroParallax() {
+    if (heroParallaxInitialized || prefersReducedMotion) return;
+    heroParallaxInitialized = true;
+    const heroEl = document.querySelector('.hero');
+    if (!heroEl) return;
+    gsap.to(heroEl.querySelector('.hero-content'), {
+        y: -110,
+        ease: 'none',
+        force3D: true,
+        immediateRender: false,
+        scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: true }
+    });
+    gsap.to(heroEl.querySelector('.hero-object'), {
+        y: -180,
+        x: -60,
+        ease: 'none',
+        force3D: true,
+        immediateRender: false,
+        scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: true }
+    });
+}
+
 function revealSite() {
     if (preloaderDismissed) return;
     preloaderDismissed = true;
 
     const preloader = document.getElementById('preloader');
+    const preloaderInner = preloader ? preloader.querySelector('.preloader-inner') : null;
     const liveRegion = document.getElementById('preloaderLiveRegion');
     const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.it;
     if (liveRegion && dict && dict.loader_ready) {
@@ -954,6 +1031,9 @@ function revealSite() {
 
     if (preloader) {
         preloader.style.pointerEvents = 'none';
+    }
+    if (preloaderInner) {
+        preloaderInner.style.animation = 'none';
     }
 
     if (prefersReducedMotion) {
@@ -979,66 +1059,78 @@ function revealSite() {
         return;
     }
 
-    // Pre-normalize transforms on compositor before starting the reveal timeline
-    gsap.set('.hero-object', { yPercent: -50, y: 16, scale: 0.88, opacity: 0, force3D: true });
-    gsap.set('.hero-line', { yPercent: 60, y: 0, opacity: 0, force3D: true });
-    gsap.set('.hero-badge', { y: 12, opacity: 0, force3D: true });
-    gsap.set(['.hero-role', '.hero-subtitle', '.hero-scroll'], { y: 10, opacity: 0, force3D: true });
+    // Pre-normalize transforms on GPU compositor before starting the reveal timeline
+    gsap.set('.hero-object', { yPercent: -50, y: 14, scale: 0.92, opacity: 0, force3D: true });
+    gsap.set('.hero-line', { yPercent: 50, y: 0, opacity: 0, force3D: true });
+    gsap.set('.hero-badge', { y: 10, opacity: 0, force3D: true });
+    gsap.set(['.hero-role', '.hero-subtitle', '.hero-scroll'], { y: 8, opacity: 0, force3D: true });
 
     const preTl = gsap.timeline({
         defaults: { force3D: true },
         onComplete: () => {
-            if (preloader) {
-                preloader.style.visibility = 'hidden';
-                preloader.style.display = 'none';
-            }
-            document.body.classList.remove('is-preloading');
-            lenisInstance.start();
             gsap.set(['.hero-badge', '.hero-line', '.hero-role', '.hero-subtitle', '.hero-scroll', '.hero-object'], {
                 clearProps: 'willChange'
             });
+            initHeroParallax();
         }
     });
 
     preTl
-        .to('.preloader-inner', { y: -12, opacity: 0, duration: 0.35, ease: 'power2.inOut' })
+        .to('.preloader-inner', { y: -10, opacity: 0, duration: 0.45, ease: 'power2.inOut' })
         .to(preloader, {
             opacity: 0,
-            duration: 0.5,
+            duration: 0.65,
             ease: 'power2.inOut',
             onComplete: () => {
                 if (preloader) {
                     preloader.style.visibility = 'hidden';
                     preloader.style.display = 'none';
                 }
+                document.body.classList.remove('is-preloading');
+                lenisInstance.start();
             }
-        }, '-=0.1')
-        .to('.hero-badge', { y: 0, opacity: 1, duration: 0.9, ease: 'power2.out' }, '-=0.15')
-        .to('.hero-line', { yPercent: 0, y: 0, opacity: 1, duration: 1.3, ease: 'power3.out', stagger: 0.14 }, '-=0.75')
-        .to('.hero-object', { y: 0, scale: 1, opacity: 1, duration: 1.4, ease: 'power2.out' }, '-=1.2')
-        .to('.hero-role', { y: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }, '-=0.9')
-        .to('.hero-subtitle', { y: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }, '-=0.7')
-        .to('.hero-scroll', { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out' }, '-=0.6')
+        }, '-=0.18')
+        .to('.hero-badge', { y: 0, opacity: 1, duration: 0.95, ease: 'power3.out' }, '-=0.3')
+        .to('.hero-line', { yPercent: 0, y: 0, opacity: 1, duration: 1.35, ease: 'power3.out', stagger: 0.14 }, '-=0.78')
+        .to('.hero-object', { y: 0, scale: 1, opacity: 1, duration: 1.45, ease: 'power3.out' }, '-=1.22')
+        .to('.hero-role', { y: 0, opacity: 1, duration: 0.9, ease: 'power2.out' }, '-=0.92')
+        .to('.hero-subtitle', { y: 0, opacity: 1, duration: 0.9, ease: 'power2.out' }, '-=0.72')
+        .to('.hero-scroll', { y: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }, '-=0.62')
         .call(() => {
             heroRevealed = true;
             startRoleTyping();
-        }, null, '-=0.65');
+        }, null, '-=0.6');
 }
 
 function runRealPreloader() {
     const progressEl = document.getElementById('preloaderProgress');
+    const progressFillEl = document.getElementById('preloaderProgressFill');
     const percentEl = document.getElementById('preloaderPercent');
 
-    let targetProgress = 6;
+    let targetProgress = 8;
     let displayProgress = 0;
-    let stageCeiling = 22;
+    let stageCeiling = 24;
     let readinessComplete = false;
     let visualDone = false;
+    let lastRenderedPercent = -1;
 
     const startTime = performance.now();
-    const minCalmDuration = prefersReducedMotion ? 150 : 750;
+    const minCalmDuration = prefersReducedMotion ? 150 : 900;
     let lastFrameTime = startTime;
     let rafId = null;
+
+    const renderProgress = (val) => {
+        const clamped = Math.min(100, Math.max(0, val));
+        if (progressFillEl) {
+            progressFillEl.style.transform = `scaleX(${(clamped / 100).toFixed(4)})`;
+        }
+        const rounded = Math.round(clamped);
+        if (rounded !== lastRenderedPercent) {
+            lastRenderedPercent = rounded;
+            if (percentEl) percentEl.textContent = `${rounded}%`;
+            if (progressEl) progressEl.setAttribute('aria-valuenow', String(rounded));
+        }
+    };
 
     const setTarget = (value, nextCeiling) => {
         if (value > targetProgress) targetProgress = Math.min(100, value);
@@ -1048,27 +1140,26 @@ function runRealPreloader() {
     };
 
     function tickProgress(now) {
-        const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+        const dt = Math.min((now - lastFrameTime) / 1000, 0.033);
         lastFrameTime = now;
 
-        // While a real phase is actively loading, keep a calm trickle capped strictly below its completion threshold
+        // Calm continuous trickle capped below phase ceiling so bar never freezes or jumps
         if (!readinessComplete && targetProgress < stageCeiling - 1.5) {
-            targetProgress = Math.min(stageCeiling - 1.5, targetProgress + dt * 4.5);
+            targetProgress = Math.min(stageCeiling - 1.5, targetProgress + dt * 5.5);
         }
 
-        const dampingSpeed = readinessComplete ? 7.5 : 5.5;
-        const factor = 1 - Math.exp(-dampingSpeed * dt);
-        displayProgress += (targetProgress - displayProgress) * factor;
+        // Velocity-capped exponential smoothing for calm, zero-jerk motion
+        const dampingSpeed = readinessComplete ? 6.0 : 4.2;
+        const maxStep = (readinessComplete ? 78 : 54) * dt;
+        const desiredStep = (targetProgress - displayProgress) * (1 - Math.exp(-dampingSpeed * dt));
+        displayProgress += Math.min(desiredStep, maxStep);
 
-        const clamped = Math.min(100, Math.max(0, displayProgress));
-        if (progressEl) progressEl.value = clamped;
-        if (percentEl) percentEl.textContent = `${Math.round(clamped)}%`;
+        renderProgress(displayProgress);
 
-        if (readinessComplete && !visualDone && (now - startTime) >= minCalmDuration && clamped >= 99.4) {
+        if (readinessComplete && !visualDone && (now - startTime) >= minCalmDuration && displayProgress >= 99.3) {
             visualDone = true;
-            if (progressEl) progressEl.value = 100;
-            if (percentEl) percentEl.textContent = '100%';
-            setTimeout(revealSite, prefersReducedMotion ? 80 : 240);
+            renderProgress(100);
+            setTimeout(revealSite, prefersReducedMotion ? 80 : 200);
             return;
         }
 
@@ -1081,40 +1172,41 @@ function runRealPreloader() {
         try {
             setPreloaderStatus('loader_init');
             await waitForDOMReady();
-            setTarget(14, 28);
+            setTarget(16, 30);
 
             setPreloaderStatus('loader_styles');
             await waitForTailwindStyles();
-            setTarget(26, 46);
+            setTarget(28, 48);
 
             await waitForWindowLoad();
-            setTarget(44, 68);
+            setTarget(46, 68);
 
             setPreloaderStatus('loader_fonts');
             await waitForFontsReady((ratio) => {
-                setTarget(44 + ratio * 22, 68);
+                setTarget(46 + ratio * 20, 68);
             });
-            setTarget(66, 90);
+            setTarget(66, 88);
 
             setPreloaderStatus('loader_assets');
             await waitForCriticalImagesAndDecode((ratio) => {
-                setTarget(66 + ratio * 24, 92);
+                setTarget(66 + ratio * 22, 90);
             });
-            setTarget(90, 99);
+            setTarget(88, 96);
 
-            // Stabilize layout and calibrate all ScrollTriggers BEFORE lifting the curtain
-            setPreloaderStatus('loader_ready');
+            // Stabilize layout and calibrate all ScrollTriggers BEFORE the final calm glide to 100%
             await nextFrames(2);
             initScrollAnimations();
             ScrollTrigger.refresh(true);
-            await nextFrames(1);
+            await nextFrames(2);
 
+            setPreloaderStatus('loader_ready');
             targetProgress = 100;
             stageCeiling = 100;
             readinessComplete = true;
         } catch (err) {
             initScrollAnimations();
             ScrollTrigger.refresh();
+            setPreloaderStatus('loader_ready');
             targetProgress = 100;
             stageCeiling = 100;
             readinessComplete = true;
@@ -1133,8 +1225,7 @@ function runRealPreloader() {
         setTimeout(() => {
             if (!preloaderDismissed) {
                 if (rafId) cancelAnimationFrame(rafId);
-                if (progressEl) progressEl.value = 100;
-                if (percentEl) percentEl.textContent = '100%';
+                renderProgress(100);
                 revealSite();
             }
         }, 1200);
@@ -1149,9 +1240,10 @@ function initScrollAnimations() {
     scrollAnimationsInitialized = true;
     gsap.registerPlugin(ScrollTrigger);
 
-    // Floating 3D Scene animation (skipped when reduced motion is requested)
+    // Floating 3D Scene animation (paused automatically when off-screen)
+    let cubeFloatTween = null;
     if (!prefersReducedMotion) {
-        gsap.to('.cube-scene', { y: '-=16', duration: 3.5, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.0 });
+        cubeFloatTween = gsap.to('.cube-scene', { y: '-=16', duration: 3.5, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.0, force3D: true });
     }
 
     // Interactive Holographic Cube 3D Physics
@@ -1189,9 +1281,35 @@ function initScrollAnimations() {
         });
     });
 
-    // Floating 3D Octahedron Beacon animation
+    // Floating 3D Octahedron Beacon animation (paused automatically when off-screen)
+    let octaFloatTween = null;
     if (!prefersReducedMotion) {
-        gsap.to('.octa-scene', { y: '-=14', duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.5 });
+        octaFloatTween = gsap.to('.octa-scene', { y: '-=14', duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.5, force3D: true });
+    }
+
+    // Pause heavy off-screen 3D & marquee animations to guarantee 60/120fps scrolling
+    if ('IntersectionObserver' in window) {
+        const heroSection = document.querySelector('.hero');
+        const marqueeSection = document.querySelector('.marquee-track')?.closest('section');
+        const contactSection = document.getElementById('contact');
+
+        const animObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const target = entry.target;
+                const isVisible = entry.isIntersecting;
+                target.classList.toggle('is-offscreen', !isVisible);
+                if (target === heroSection && cubeFloatTween) {
+                    isVisible ? cubeFloatTween.play() : cubeFloatTween.pause();
+                }
+                if (target === contactSection && octaFloatTween) {
+                    isVisible ? octaFloatTween.play() : octaFloatTween.pause();
+                }
+            });
+        }, { rootMargin: '120px 0px' });
+
+        if (heroSection) animObserver.observe(heroSection);
+        if (marqueeSection) animObserver.observe(marqueeSection);
+        if (contactSection) animObserver.observe(contactSection);
     }
 
     // Interactive Holographic Diamond Beacon 3D Physics
@@ -1252,6 +1370,7 @@ function initScrollAnimations() {
             opacity: 0,
             duration: 1.2,
             ease: 'power3.out',
+            force3D: true,
             scrollTrigger: {
                 trigger: '#contact',
                 start: 'top 80%',
@@ -1260,32 +1379,19 @@ function initScrollAnimations() {
         });
     }
 
-    // Hero Parallax
-    const heroEl = document.querySelector('.hero');
-    if (heroEl && !prefersReducedMotion) {
-        gsap.to(heroEl.querySelector('.hero-content'), {
-            y: -110,
-            ease: 'none',
-            scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: true }
-        });
-        gsap.to(heroEl.querySelector('.hero-object'), {
-            y: -180,
-            x: -60,
-            ease: 'none',
-            scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: true }
-        });
-    }
+    // Hero Parallax is attached after Hero reveal completes (initHeroParallax) to prevent transform conflicts
 
     // Text line reveals
     if (prefersReducedMotion) {
         gsap.set('.reveal-line-inner', { y: 0 });
-        gsap.set('#aboutLine', { width: '100%' });
+        gsap.set('#aboutLine', { scaleX: 1 });
     } else {
         gsap.utils.toArray('.reveal-line-inner').forEach(el => {
             gsap.to(el, {
                 y: 0,
                 duration: 0.9,
                 ease: 'power3.out',
+                force3D: true,
                 scrollTrigger: {
                     trigger: el.closest('.reveal-line'),
                     start: 'top 90%',
@@ -1294,11 +1400,12 @@ function initScrollAnimations() {
             });
         });
 
-        // About draw line
+        // About draw line (GPU compositor-only scaleX, zero layout recalc)
         gsap.to('#aboutLine', {
-            width: '100%',
+            scaleX: 1,
             duration: 1.4,
             ease: 'power2.out',
+            force3D: true,
             scrollTrigger: { trigger: '#aboutLine', start: 'top 85%', toggleActions: 'play none none none' }
         });
     }
@@ -1332,6 +1439,7 @@ function initScrollAnimations() {
         steps.forEach((s, i) => { if (i > 0) gsap.set(s, { y: 60, opacity: 0 }); });
 
         const aTl = gsap.timeline({
+            defaults: { force3D: true },
             scrollTrigger: {
                 trigger: '.approach-wrapper',
                 start: 'top top',
@@ -1356,10 +1464,26 @@ function initScrollAnimations() {
 
     // ---- HORIZONTAL WORK SCROLL ----
     const workTrack = document.querySelector('.work-track');
-    if (workTrack) {
+    const workWrapperEl = document.querySelector('.work-wrapper');
+
+    function getWorkScrollDistance() {
+        if (!workTrack) return 0;
+        return Math.max(0, workTrack.scrollWidth - window.innerWidth);
+    }
+
+    function syncWorkWrapperHeight() {
+        if (!workWrapperEl || !workTrack) return;
+        const dist = getWorkScrollDistance();
+        workWrapperEl.style.height = `${Math.round(window.innerHeight + dist)}px`;
+    }
+    window.syncWorkWrapperHeight = syncWorkWrapperHeight;
+
+    if (workTrack && workWrapperEl) {
+        syncWorkWrapperHeight();
         const tween = gsap.to(workTrack, {
-            x: () => -(workTrack.scrollWidth - window.innerWidth + window.innerWidth * 0.1),
-            ease: 'none'
+            x: () => -getWorkScrollDistance(),
+            ease: 'none',
+            force3D: true
         });
 
         ScrollTrigger.create({
@@ -1368,7 +1492,10 @@ function initScrollAnimations() {
             end: 'bottom bottom',
             animation: tween,
             scrub: true,
-            invalidateOnRefresh: true
+            invalidateOnRefresh: true,
+            onRefreshInit: () => {
+                syncWorkWrapperHeight();
+            }
         });
     }
 
@@ -1380,6 +1507,7 @@ function initScrollAnimations() {
                 opacity: 0,
                 duration: 0.8,
                 ease: 'power3.out',
+                force3D: true,
                 scrollTrigger: {
                     trigger: card,
                     start: 'top 88%',
@@ -1423,6 +1551,7 @@ function initScrollAnimations() {
             scale: 0.9,
             opacity: 0.4,
             ease: 'none',
+            force3D: true,
             scrollTrigger: {
                 trigger: '#contact',
                 start: 'top bottom',
@@ -1478,11 +1607,15 @@ function initProjectOverlayLogic() {
             e.preventDefault();
             e.stopPropagation();
 
-            const rawData = projectsData[index];
+            const pid = card.getAttribute('data-project-id');
+            const rawData = (pid && projectsData.find(p => p.id === pid)) || projectsData[index];
             if (!rawData) return;
             const data = (window.getProjectLocalized) ? window.getProjectLocalized(rawData, currentLang) : rawData;
 
-            document.getElementById('overlayHeroImg').src = data.hero;
+            const heroImgEl = document.getElementById('overlayHeroImg');
+            heroImgEl.src = data.hero;
+            heroImgEl.alt = data.title || '';
+            heroImgEl.style.objectPosition = data.heroPosition || 'center center';
             document.getElementById('overlayCat').textContent = data.category;
             document.getElementById('overlayTitle').textContent = data.title;
             document.getElementById('overlayDesc').innerHTML = data.desc;
@@ -1511,11 +1644,62 @@ function initProjectOverlayLogic() {
             const gallerySection = document.getElementById('gallerySection');
             galleryContainer.innerHTML = '';
 
-            if (data.gallery && data.gallery.length > 0) {
+            if (data.gallerySections && data.gallerySections.length > 0) {
                 if (gallerySection) gallerySection.style.display = 'block';
+                galleryContainer.className = 'space-y-12';
+                data.gallerySections.forEach(sec => {
+                    const block = document.createElement('div');
+                    block.className = 'space-y-4';
+
+                    const header = document.createElement('div');
+                    header.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/10';
+
+                    const titleWrap = document.createElement('div');
+                    const h4 = document.createElement('h4');
+                    h4.className = 'font-display font-bold text-lg md:text-xl text-text';
+                    h4.textContent = (typeof sec.title === 'object' ? (sec.title[currentLang] || sec.title.it) : sec.title) || '';
+                    titleWrap.appendChild(h4);
+
+                    if (sec.subtitle) {
+                        const sub = document.createElement('p');
+                        sub.className = 'text-text-sec text-xs md:text-sm mt-1';
+                        sub.textContent = typeof sec.subtitle === 'object' ? (sec.subtitle[currentLang] || sec.subtitle.it) : sec.subtitle;
+                        titleWrap.appendChild(sub);
+                    }
+                    header.appendChild(titleWrap);
+
+                    if (sec.badge) {
+                        const badge = document.createElement('span');
+                        badge.className = 'self-start sm:self-center text-[10px] font-mono uppercase tracking-[0.15em] text-text-sec border border-white/15 px-3 py-1 rounded-full bg-white/5 whitespace-nowrap';
+                        badge.textContent = sec.badge;
+                        header.appendChild(badge);
+                    }
+                    block.appendChild(header);
+
+                    const grid = document.createElement('div');
+                    grid.className = (sec.images && sec.images.length === 1)
+                        ? 'grid grid-cols-1 max-w-2xl gap-4 md:gap-6'
+                        : 'grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6';
+
+                    (sec.images || []).forEach(imgSrc => {
+                        const img = document.createElement('img');
+                        img.src = imgSrc;
+                        img.alt = h4.textContent || data.title || '';
+                        img.className = 'w-full h-auto object-contain rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:opacity-80 transition-all duration-300 lightbox-image';
+                        img.loading = 'lazy';
+                        grid.appendChild(img);
+                    });
+
+                    block.appendChild(grid);
+                    galleryContainer.appendChild(block);
+                });
+            } else if (data.gallery && data.gallery.length > 0) {
+                if (gallerySection) gallerySection.style.display = 'block';
+                galleryContainer.className = 'grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6';
                 data.gallery.forEach(imgSrc => {
                     const img = document.createElement('img');
                     img.src = imgSrc;
+                    img.alt = data.title || '';
                     img.className = 'w-full h-auto object-contain rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:opacity-80 transition-all duration-300 lightbox-image';
                     img.loading = 'lazy';
                     galleryContainer.appendChild(img);
@@ -1675,20 +1859,19 @@ if (toggleProjectsBtn && extraCards.length > 0) {
             }
 
             extraCards.forEach(card => {
-                card.style.display = 'flex';
+                card.style.display = 'block';
                 gsap.to(card, { opacity: 1, duration: 0.4, ease: 'power2.out' });
             });
             updateProjectsToggleText();
             if (toggleProjectsIcon) toggleProjectsIcon.style.transform = 'rotate(180deg)';
             if (workWrapper) workWrapper.classList.add('is-expanded');
 
-            setTimeout(() => {
-                ScrollTrigger.refresh();
-                initSpotlightCards();
-            }, 60);
+            if (typeof window.syncWorkWrapperHeight === 'function') window.syncWorkWrapperHeight();
+            ScrollTrigger.refresh();
+            initSpotlightCards();
         } else {
             if (lenisInstance) {
-                lenisInstance.scrollTo(workWrapper, { duration: 0.65, offset: 0 });
+                lenisInstance.scrollTo(workWrapper, { duration: 0.55, offset: 0 });
             } else if (workWrapper) {
                 workWrapper.scrollIntoView({ behavior: 'smooth' });
             }
@@ -1697,9 +1880,11 @@ if (toggleProjectsBtn && extraCards.length > 0) {
                 extraCards.forEach(card => {
                     gsap.to(card, {
                         opacity: 0,
-                        duration: 0.3,
+                        duration: 0.28,
                         ease: 'power2.in',
-                        onComplete: () => { card.style.display = 'none'; }
+                        onComplete: () => {
+                            card.style.display = 'none';
+                        }
                     });
                 });
                 updateProjectsToggleText();
@@ -1707,9 +1892,10 @@ if (toggleProjectsBtn && extraCards.length > 0) {
                 if (workWrapper) workWrapper.classList.remove('is-expanded');
 
                 setTimeout(() => {
+                    if (typeof window.syncWorkWrapperHeight === 'function') window.syncWorkWrapperHeight();
                     ScrollTrigger.refresh();
-                }, 350);
-            }, 300);
+                }, 310);
+            }, 260);
         }
     });
 }

@@ -1,39 +1,32 @@
-# Portfolio Personale
+# Mattia Scarpa — Portfolio Personale
 
-Questo è il mio sito portfolio personale, progettato e sviluppato interamente a mano con **HTML, CSS e Vanilla JavaScript**. L'obiettivo primario di questo progetto era creare un'esperienza utente immersiva, premium e fluida ad altissime prestazioni, spingendo al limite le animazioni basate sullo scroll senza sacrificare i framerate.
+Portfolio personale di **Mattia Scarpa** (`mattiascarpa.it`), sviluppato in **HTML5, CSS3 e Vanilla JavaScript** senza build step, con doppia esperienza interattiva: **Portfolio Moderno (2026)** e **Modalità Retrò Windows 95 (1995)**.
 
-## 🚀 Tecnologie e Librerie Utilizzate
+## 🚀 Tecnologie e Librerie
 
-*   **HTML5 & CSS3 Vanilla**: Nessun framework CSS ingombrante. Layout e stili realizzati su misura con ampio utilizzo di Flexbox/Grid, CSS Variables, `clamp()` per una tipografia fluida e Glassmorphism (`backdrop-filter`).
-*   **Vanilla JS**: Logica dell'app e manipolazione del DOM gestite in modo nativo per la massima leggerezza.
-*   **GSAP (GreenSock Animation Platform)**: Utilizzato in modo massiccio per gestire animazioni complesse.
-*   **GSAP ScrollTrigger**: Gestisce il pinning, la sezione dedicata allo scorrimento orizzontale, gli effetti di parallasse sulle immagini di copertina e i "reveal" dei testi al passaggio dello scroll.
-*   **Lenis Smooth Scroll**: Implementato per restituire un feeling di scroll morbido, continuo e identico su tutti i browser e dispositivi.
+* **HTML5, CSS3 & Tailwind CSS**: Design system basato su CSS Custom Properties, tipografia fluida (`Space Grotesk` + `Syne`) e layout responsive.
+* **Vanilla JavaScript**: Logica di stato, i18n, theme engine, modali e Window Manager Win95 interamente nativi.
+* **GSAP + ScrollTrigger**: Animazioni scroll-driven, sezione *Approach* sticky, scorrimento orizzontale della sezione *Work* e reveal tipografici.
+* **Lenis Smooth Scroll**: Scorrimento fluido sincronizzato al ticker GSAP con `gsap.ticker.lagSmoothing(0)`.
 
-## ✨ Architettura & Funzionalità Chiave
+## ✨ Funzionalità Principali
 
-### 1. Sincronizzazione Avanzata GSAP + Lenis
-Il codice è progettato per risolvere definitivamente i classici problemi di "jitter" (scatti) e desincronizzazione causati dal conflitto tra l'interpolazione dello scroll e le animazioni. Disattivando il loop interno nativo di Lenis in favore del ticker globale di GSAP (`gsap.ticker.add`) e rimuovendo ritardi negli *scrub*, il sito garantisce uno scorrimento solidissimo e privo di latenza (no-lag) persino su monitor da gaming ad alto refresh rate.
+* **6 Temi Colore + Pre-Hydration anti-FOUC**: Obsidian Silver, Cyber Emerald, Electric Cyan, Violet Synth, Solar Amber, Neon Crimson salvati in `localStorage`.
+* **Multilingua (IT / EN / ES)**: Traduzione dinamica di interfaccia, ruoli in hero, progetti, competenze, certificazioni ed esperienze.
+* **Preloader Reale**: Traccia DOM, fogli di stile, font critici e decodifica delle immagini *eager*, calibrando `ScrollTrigger` prima del reveal.
+* **Oggetti 3D Interattivi**: Cubo olografico CSS 3D nella Hero e ottaedro 3D nella sezione Contatti, con pausa automatica tramite `IntersectionObserver` quando fuori viewport.
+* **Modale Case Study & Lightbox**: Overlay a tutto schermo con istanza Lenis dedicata (distrutta alla chiusura) e lightbox globale per zoom immagini.
+* **Modalità Retrò 1995 (`/retro/`)**: Desktop Windows 95 funzionante con finestre trascinabili, Netscape Navigator 3.0, Blocco Note (`Curriculum.txt`), Esplora Risorse, terminale MS-DOS interattivo e audio procedurale via Web Audio API.
 
-### 2. Esperienza Premium (Aesthetic & Feel)
-Il design ruota attorno a un elegante stile "Dark Mode", esaltato da font di carattere (Space Grotesk, Syne). È presente un effetto "Noise" statico per conferire un tocco di grana organica e fotografica, progettato appositamente per pesare zero sulla GPU. Un cursore personalizzato circolare segue l'utente, espandendosi, contraendosi o sparendo a seconda dell'elemento con cui si sta interagendo.
+## ⚡ Ottimizzazioni di Fluidità & Prestazioni
 
-### 3. Modale Dinamica dei Progetti (Overlay)
-Piuttosto che richiedere caricamenti di pagine multiple, i case study si aprono fulmineamente all'interno di un overlay. Questo overlay gode di:
-*   Un'istanza *indipendente e temporanea* di Lenis creata al volo per scorrere i contenuti interni.
-*   Blocco intelligente dello scroll della pagina sottostante (`lenisInstance.stop()`).
-*   Un'attenta pulizia della memoria: alla chiusura della modale, il loop d'animazione interno viene distrutto rigorosamente (`gsap.ticker.remove()`) per scongiurare qualsiasi Memory Leak o calo di prestazioni prolungato.
-*   Iniezione dinamica dei contenuti (titoli, descrizioni, tag e galleria fotografica) direttamente da un array JSON nel Javascript.
+* **Zero-jank Scroll**: `gsap.ticker.lagSmoothing(0)` + `ScrollTrigger.config({ ignoreMobileResize: true })` per eliminare micro-scatti tra Lenis e GSAP.
+* **GPU Hygiene**: Rimozione di `backdrop-filter` pesanti dagli elementi in movimento/3D, `contain: layout style paint` sulle card, rumore fotografico leggero 128×128, `animateAmbientGlow` on-demand solo su puntatori precisi e pausa automatica delle animazioni off-screen.
+* **Asset WebP Ottimizzati**: Immagini dei progetti convertite in WebP ridimensionate (~93% più leggere rispetto ai PNG originali).
 
-### 4. Ottimizzazione Estrema delle Prestazioni
-Per garantire che le animazioni massicce non soffocassero la scheda grafica (VRAM):
-*   Tutti i movimenti sono confinati a proprietà CSS composite-ready come `transform` e `opacity`.
-*   È stata effettuata una pulizia di tutte le clausole `will-change` superflue che portano i browser a sovraccaricare la memoria, delegando totalmente a GSAP la gestione dell'accelerazione hardware on-demand.
+## 🛠 Come Avviare e Aggiornare
 
-## 📱 Mobile-First & Responsività
-La fluidità orizzontale e verticale è garantita anche su tablet e smartphone. Le logiche di ricalcolo del track dei progetti aggiornano al volo il fine-corsa. Per dispositivi con schermi stretti (mobile), le card assumono formati intelligenti (es. proporzione `4/3`) e larghezze ristrette per invitare naturalmente al tocco e allo scorrimento orizzontale, disabilitando le animazioni del cursore personalizzato non necessarie per il tocco.
-
-## 🛠 Come Avviare il Progetto
-Trattandosi di codice nativo, non c'è bisogno di processi di build come Webpack, Vite o Node.js. 
-Basta lanciare un server locale basilare (es. estensione *Live Server* su VSCode) o aprire direttamente il file `index.html` nel browser per vedere il sito in funzione!
-Per modificare i dati dei progetti nel portfolio, è sufficiente aggiornare le informazioni dentro l'array `projectsData` presente in fondo al file `script.js`.
+Non è richiesto alcun processo di build:
+1. Avvia un server locale statico (es. *Live Server* su VS Code oppure `python3 -m http.server`).
+2. Per aggiungere o modificare progetti e dati biografici, aggiorna [assets/data/projects.js](assets/data/projects.js) (sorgente unica condivisa tra portfolio moderno e Modalità 1995).
+3. Per pubblicare su GitHub Pages, esegui [push_to_github.command](push_to_github.command).
