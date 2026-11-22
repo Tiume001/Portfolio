@@ -5,18 +5,22 @@
 
 // ==================== 1. THEME ENGINE ====================
 const THEMES = {
-    monochrome: { name: 'Obsidian Silver', color: '#f5f5f5' },
-    emerald:    { name: 'Cyber Emerald',  color: '#00ffaa' },
-    cyan:       { name: 'Electric Cyan',   color: '#00e5ff' },
-    violet:     { name: 'Violet Synth',    color: '#c084fc' },
-    amber:      { name: 'Solar Amber',     color: '#fbbf24' },
-    crimson:    { name: 'Neon Crimson',    color: '#ff2d55' }
+    monochrome: { name: 'Obsidian Silver', color: '#f5f5f5', bg: '#0a0a0a' },
+    emerald:    { name: 'Cyber Emerald',  color: '#00ffaa', bg: '#050d0a' },
+    cyan:       { name: 'Electric Cyan',   color: '#00e5ff', bg: '#050a12' },
+    violet:     { name: 'Violet Synth',    color: '#c084fc', bg: '#0b0614' },
+    amber:      { name: 'Solar Amber',     color: '#fbbf24', bg: '#0d0a05' },
+    crimson:    { name: 'Neon Crimson',    color: '#ff2d55', bg: '#0e0508' }
 };
 
 function setTheme(themeKey) {
     if (!THEMES[themeKey]) themeKey = 'monochrome';
     
     document.documentElement.setAttribute('data-theme', themeKey);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme && THEMES[themeKey].bg) {
+        metaTheme.setAttribute('content', THEMES[themeKey].bg);
+    }
     try {
         localStorage.setItem('portfolio_theme', themeKey);
     } catch(e) {}
@@ -654,10 +658,11 @@ setInterval(updateVeniceTime, 30000);
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
+const isWindowsOS = /Win/i.test(navigator.platform || navigator.userAgent || '');
 const lenisInstance = new Lenis({
-    lerp: 0.09,
+    lerp: isWindowsOS ? 0.08 : 0.09,
     smoothWheel: true,
-    wheelMultiplier: 1.0,
+    wheelMultiplier: isWindowsOS ? 0.85 : 1.0,
     touchMultiplier: 1.0,
     touchInertiaMultiplier: 0.8,
     smoothTouch: false,
@@ -720,6 +725,7 @@ function animateAmbientGlow() {
 }
 
 if (isFinePointer) {
+    document.body.classList.add('has-custom-cursor');
     document.addEventListener('mousemove', (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
@@ -733,7 +739,7 @@ if (isFinePointer) {
     }, { passive: true });
 } else {
     if (techCursor) techCursor.style.display = 'none';
-    document.body.style.cursor = 'auto';
+    document.body.classList.remove('has-custom-cursor');
 }
 
 // Spotlight Mouse-tracking on Bento & Work Cards (idempotente, nessun listener duplicato)
@@ -1468,7 +1474,8 @@ function initScrollAnimations() {
 
     function getWorkScrollDistance() {
         if (!workTrack) return 0;
-        return Math.max(0, workTrack.scrollWidth - window.innerWidth);
+        const viewportW = document.documentElement.clientWidth || window.innerWidth;
+        return Math.max(0, workTrack.scrollWidth - viewportW);
     }
 
     function syncWorkWrapperHeight() {
@@ -1724,7 +1731,7 @@ function initProjectOverlayLogic() {
 
             if (techCursor) {
                 techCursor.style.opacity = '0';
-                document.body.style.cursor = 'auto';
+                document.body.classList.remove('has-custom-cursor');
             }
         });
     });
@@ -1745,7 +1752,7 @@ function initProjectOverlayLogic() {
                 lenisInstance.start();
                 if (techCursor) {
                     techCursor.style.opacity = '1';
-                    if (!('ontouchstart' in window)) document.body.style.cursor = 'none';
+                    if (isFinePointer) document.body.classList.add('has-custom-cursor');
                 }
             }
         });
