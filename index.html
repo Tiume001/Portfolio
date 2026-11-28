@@ -250,12 +250,12 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
     <div class="mt-2 pt-3 border-t border-white/10 flex flex-col items-center gap-3">
         <span class="text-[10px] uppercase tracking-[0.2em] text-text-ter" data-i18n="mobile_theme_title">Tonalità di Colore</span>
         <div class="flex items-center gap-3 flex-wrap justify-center">
-            <button class="w-7 h-7 rounded-full border border-white/30 bg-[#f5f5f5]" title="Obsidian" onclick="setTheme('monochrome'); closeMobileMenu();"></button>
-            <button class="w-7 h-7 rounded-full border border-white/30 bg-[#00ffaa]" title="Emerald" onclick="setTheme('emerald'); closeMobileMenu();"></button>
-            <button class="w-7 h-7 rounded-full border border-white/30 bg-[#00e5ff]" title="Cyan" onclick="setTheme('cyan'); closeMobileMenu();"></button>
-            <button class="w-7 h-7 rounded-full border border-white/30 bg-[#c084fc]" title="Violet" onclick="setTheme('violet'); closeMobileMenu();"></button>
-            <button class="w-7 h-7 rounded-full border border-white/30 bg-[#fbbf24]" title="Amber" onclick="setTheme('amber'); closeMobileMenu();"></button>
-            <button class="w-7 h-7 rounded-full border border-white/30 bg-[#ff2d55]" title="Crimson" onclick="setTheme('crimson'); closeMobileMenu();"></button>
+            <button class="mobile-theme-btn w-7 h-7 rounded-full border border-white/30 bg-[#f5f5f5]" data-theme="monochrome" title="Obsidian Silver" aria-label="Tema Obsidian Silver" onclick="setTheme('monochrome'); closeMobileMenu();"></button>
+            <button class="mobile-theme-btn w-7 h-7 rounded-full border border-white/30 bg-[#00ffaa]" data-theme="emerald" title="Cyber Emerald" aria-label="Tema Cyber Emerald" onclick="setTheme('emerald'); closeMobileMenu();"></button>
+            <button class="mobile-theme-btn w-7 h-7 rounded-full border border-white/30 bg-[#00e5ff]" data-theme="cyan" title="Electric Cyan" aria-label="Tema Electric Cyan" onclick="setTheme('cyan'); closeMobileMenu();"></button>
+            <button class="mobile-theme-btn w-7 h-7 rounded-full border border-white/30 bg-[#c084fc]" data-theme="violet" title="Violet Synth" aria-label="Tema Violet Synth" onclick="setTheme('violet'); closeMobileMenu();"></button>
+            <button class="mobile-theme-btn w-7 h-7 rounded-full border border-white/30 bg-[#fbbf24]" data-theme="amber" title="Solar Amber" aria-label="Tema Solar Amber" onclick="setTheme('amber'); closeMobileMenu();"></button>
+            <button class="mobile-theme-btn w-7 h-7 rounded-full border border-white/30 bg-[#ff2d55]" data-theme="crimson" title="Neon Crimson" aria-label="Tema Neon Crimson" onclick="setTheme('crimson'); closeMobileMenu();"></button>
         </div>
     </div>
 </div>
@@ -269,11 +269,11 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
         </button>
     </div>
     
-    <div id="overlayScrollArea" class="flex-1 overflow-y-auto w-full overscroll-none" data-lenis-prevent>
+    <div id="overlayScrollArea" class="overlay-scroll-area flex-1 overflow-y-auto w-full overscroll-none" data-lenis-prevent>
         <div class="overlay-lenis-content">
         <div class="w-full h-[60dvh] md:h-[70dvh] relative">
             <img id="overlayHeroImg" src="" alt="" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-bg via-bg/40 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-bg via-bg/40 to-bg/0"></div>
             <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10 lg:p-16">
                 <span id="overlayCat" class="text-[10px] uppercase tracking-[0.3em] text-text-ter block mb-4"></span>
                 <h2 id="overlayTitle" class="font-display font-extrabold text-4xl md:text-6xl lg:text-7xl tracking-tight mb-6"></h2>
@@ -432,10 +432,10 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
 </nav>
 
 <!-- Hero -->
-<section class="hero relative h-[100dvh] flex items-center overflow-hidden px-6 md:px-10 lg:px-16">
+<section class="hero relative flex items-center overflow-hidden px-6 md:px-10 lg:px-16">
     <div class="hero-vignette"></div>
     <div class="hero-content relative z-10 w-full md:w-[62%] lg:w-[60%] max-w-full">
-        <div class="hero-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md text-[10px] tracking-widest uppercase text-text-sec mb-5">
+        <div class="hero-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.04] text-[10px] tracking-widest uppercase text-text-sec mb-5">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span data-i18n="hero_badge">Full-Stack & IT Systems Specialist • Venice, IT</span>
         </div>
@@ -558,8 +558,8 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
 
 <!-- Approach (Sticky) -->
 <section id="approach" class="relative">
-    <div class="approach-wrapper" style="height:400vh">
-        <div class="approach-sticky sticky top-0 h-[100dvh] flex items-center px-6 md:px-10 lg:px-16 overflow-hidden">
+    <div class="approach-wrapper">
+        <div class="approach-sticky sticky top-0 flex items-center px-6 md:px-10 lg:px-16 overflow-hidden">
             <div class="w-full grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 items-center">
                 <div class="md:col-span-4 relative">
                     <span class="text-[10px] uppercase tracking-[0.3em] text-text-ter block mb-6" data-i18n="approach_label">( How I Work )</span>
@@ -1307,12 +1307,12 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
 </footer>
 
 <!-- Global Lightbox -->
-<div id="globalLightbox" role="dialog" aria-modal="true" aria-label="Anteprima immagine ingrandita" class="fixed inset-0 z-[10000] flex items-center justify-center bg-bg/95 backdrop-blur-xl opacity-0 pointer-events-none transition-opacity duration-500">
+<div id="globalLightbox" role="dialog" aria-modal="true" aria-label="Anteprima immagine ingrandita" class="fixed inset-0 z-[10000] flex items-center justify-center bg-bg/95 backdrop-blur-xl opacity-0 pointer-events-none">
     <button id="closeLightboxBtn" aria-label="Chiudi anteprima immagine" class="absolute top-6 right-6 md:top-10 md:right-10 w-10 h-10 md:w-12 md:h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-text hover:bg-white/10 transition-colors z-[10001] hoverable">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
     <div class="lightbox-content-wrapper relative w-full h-full p-4 md:p-12 flex items-center justify-center">
-        <img id="lightboxImg" src="" alt="Zoomed Image" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl scale-95 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+        <img id="lightboxImg" src="" alt="Zoomed Image" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl scale-95">
     </div>
 </div>
 
