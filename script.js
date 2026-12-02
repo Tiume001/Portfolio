@@ -787,6 +787,7 @@ if (menuToggle && mobileMenu) {
     menuToggle.addEventListener('click', () => {
         menuOpen = !menuOpen;
         mobileMenu.classList.toggle('open', menuOpen);
+        mobileMenu.setAttribute('aria-hidden', String(!menuOpen));
         menuToggle.setAttribute('aria-expanded', String(menuOpen));
         menuToggle.innerHTML = menuOpen
             ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
@@ -799,7 +800,10 @@ if (menuToggle && mobileMenu) {
 
 function closeMobileMenu() {
     menuOpen = false;
-    if (mobileMenu) mobileMenu.classList.remove('open');
+    if (mobileMenu) {
+        mobileMenu.classList.remove('open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+    }
     if (menuToggle) {
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>';
@@ -1839,7 +1843,7 @@ function closeLightbox() {
         ease: 'power2.inOut',
         onComplete: () => {
             globalLightbox.classList.add('pointer-events-none');
-            lightboxImg.src = '';
+            lightboxImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
         }
     });
     gsap.to(lightboxImg, { scale: 0.95, duration: 0.3, ease: 'power2.inOut' });

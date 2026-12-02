@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Pagina non trovata | Mattia Scarpa</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>
+    (function () {
+        var path = window.location.pathname.toLowerCase();
+        var redirects = {
+            '/cv.pdf': '/assets/CV.pdf',
+            '/project_placeholder.png': '/project_placeholder.svg',
+            '/notes.html': '/#work',
+            '/nerd-stats.html': '/#skills',
+            '/retro': '/retro/'
+        };
+        if (redirects[path]) {
+            window.location.replace(redirects[path]);
+        }
+    })();
+</script>
+<style>
+    :root {
+        --bg: #0a0a0a;
+        --surface: #141414;
+        --border: rgba(255, 255, 255, 0.12);
+        --text: #f5f5f5;
+        --text-sec: #a3a3a3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        min-height: 100dvh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Space Grotesk', 'Segoe UI', Roboto, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        text-align: center;
+    }
+    .card {
+        max-width: 460px;
+        width: 100%;
+        padding: 40px 28px;
+        border-radius: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+    }
+    .code {
+        font-size: 56px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        margin-bottom: 12px;
+    }
+    h1 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--text-sec);
+        margin-bottom: 24px;
+    }
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 22px;
+        border-radius: 9999px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-primary {
+        background: var(--text);
+        color: var(--bg);
+    }
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        border: 1px solid var(--border);
+    }
+</style>
+</head>
+<body>
+    <main class="card">
+        <div class="code">404</div>
+        <h1>Pagina non trovata</h1>
+        <p>La risorsa richiesta non esiste o è stata spostata. Puoi tornare al portfolio principale o aprire direttamente il CV aggiornato.</p>
+        <div class="actions">
+            <a href="/" class="btn btn-primary">Torna al Portfolio</a>
+            <a href="/assets/CV.pdf" class="btn btn-secondary">Apri CV (PDF)</a>
+        </div>
+    </main>
+</body>
+</html>
