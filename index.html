@@ -249,17 +249,59 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
     <div class="tech-cursor-dot"></div>
 </div>
 
-<!-- Scroll Progress -->
-<div class="scroll-progress"><div class="scroll-progress-fill" id="scrollProgress"></div></div>
+<!-- Side Section Navigator (Desktop Rail + Mobile Micro-Indicators) -->
+<div class="scroll-progress-top" aria-hidden="true"><div class="scroll-progress-top-fill" id="mobileScrollProgress"></div></div>
+
+<nav id="sectionRail" class="section-rail" aria-label="Navigazione sezioni">
+    <div class="section-rail-track" aria-hidden="true">
+        <div class="scroll-progress-fill" id="scrollProgress"></div>
+    </div>
+    <ul class="section-rail-list">
+        <li>
+            <button type="button" class="section-rail-item active" data-section="hero" aria-label="Intro">
+                <span class="section-rail-label"><span class="section-rail-num">01</span><span data-i18n="rail_hero">Intro</span></span>
+                <span class="section-rail-dot"></span>
+            </button>
+        </li>
+        <li>
+            <button type="button" class="section-rail-item" data-section="work" aria-label="Progetti">
+                <span class="section-rail-label"><span class="section-rail-num">02</span><span data-i18n="rail_work">Progetti</span></span>
+                <span class="section-rail-dot"></span>
+            </button>
+        </li>
+        <li>
+            <button type="button" class="section-rail-item" data-section="skills" aria-label="Competenze">
+                <span class="section-rail-label"><span class="section-rail-num">03</span><span data-i18n="rail_skills">Competenze</span></span>
+                <span class="section-rail-dot"></span>
+            </button>
+        </li>
+        <li>
+            <button type="button" class="section-rail-item" data-section="experience" aria-label="Esperienza">
+                <span class="section-rail-label"><span class="section-rail-num">04</span><span data-i18n="rail_experience">Esperienza</span></span>
+                <span class="section-rail-dot"></span>
+            </button>
+        </li>
+        <li>
+            <button type="button" class="section-rail-item" data-section="contact" aria-label="Contatti">
+                <span class="section-rail-label"><span class="section-rail-num">05</span><span data-i18n="rail_contact">Contatti</span></span>
+                <span class="section-rail-dot"></span>
+            </button>
+        </li>
+    </ul>
+</nav>
+
+<button type="button" id="mobileSectionPill" class="mobile-section-pill" aria-label="Sezione corrente">
+    <span class="mobile-section-dot"></span>
+    <span id="mobileSectionNum" class="mobile-section-num">01/05</span>
+    <span id="mobileSectionLabel" class="mobile-section-label">Intro</span>
+</button>
 
 <!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <a href="#about" class="text-text-sec hover:text-text" onclick="closeMobileMenu()" data-i18n="nav_about">About</a>
-    <a href="#approach" class="text-text-sec hover:text-text" onclick="closeMobileMenu()" data-i18n="nav_approach">Approach</a>
-    <a href="#work" class="text-text-sec hover:text-text" onclick="closeMobileMenu()" data-i18n="nav_work">Work</a>
-    <a href="#skills" class="text-text-sec hover:text-text" onclick="closeMobileMenu()" data-i18n="nav_skills">Skills</a>
-    <a href="#experience" class="text-text-sec hover:text-text" onclick="closeMobileMenu()" data-i18n="nav_experience">Experience</a>
-    <a href="#contact" class="text-text-sec hover:text-text" onclick="closeMobileMenu()" data-i18n="nav_contact">Contact</a>
+    <a href="#work" class="text-text-sec hover:text-text" onclick="closeMobileMenu()" data-i18n="nav_work">Progetti</a>
+    <a href="#skills" class="text-text-sec hover:text-text" onclick="closeMobileMenu()" data-i18n="nav_skills">Competenze</a>
+    <a href="#experience" class="text-text-sec hover:text-text" onclick="closeMobileMenu()" data-i18n="nav_experience">Esperienza</a>
+    <a href="#contact" class="text-text-sec hover:text-text" onclick="closeMobileMenu()" data-i18n="nav_contact">Contatti</a>
     
     <!-- Mobile Language Selector -->
     <div class="mt-2 pt-3 border-t border-white/10 flex flex-col items-center gap-2.5 flex-shrink-0">
@@ -360,12 +402,10 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
     </div>
     
     <div class="hidden md:flex items-center gap-7 lg:gap-9">
-        <a href="#about" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_about">About</a>
-        <a href="#approach" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_approach">Approach</a>
-        <a href="#work" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_work">Work</a>
-        <a href="#skills" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_skills">Skills</a>
-        <a href="#experience" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_experience">Experience</a>
-        <a href="#contact" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_contact">Contact</a>
+        <a href="#work" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_work">Progetti</a>
+        <a href="#skills" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_skills">Competenze</a>
+        <a href="#experience" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_experience">Esperienza</a>
+        <a href="#contact" class="nav-link text-[12px] text-text-sec hover:text-text transition-colors duration-300 tracking-widest uppercase hoverable" data-i18n="nav_contact">Contatti</a>
     </div>
 
     <div class="flex items-center gap-2.5 md:gap-3">
@@ -463,7 +503,7 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
 </nav>
 
 <!-- Hero -->
-<section class="hero relative flex items-center overflow-hidden px-6 md:px-10 lg:px-16">
+<section id="hero" class="hero relative flex items-center overflow-hidden px-6 md:px-10 lg:px-16">
     <div class="hero-vignette"></div>
     <div class="hero-content relative z-10 w-full md:w-[62%] lg:w-[60%] max-w-full">
         <div class="hero-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.04] text-[10px] tracking-widest uppercase text-text-sec mb-5">
@@ -563,170 +603,206 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
     </div>
 </section>
 
-<!-- About -->
-<section id="about" class="py-20 md:py-32 px-6 md:px-10 lg:px-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6">
-        <div class="lg:col-span-7">
-            <span class="text-[10px] uppercase tracking-[0.3em] text-text-ter block mb-6" data-i18n="about_label">( About )</span>
-            <p class="text-lg md:text-xl lg:text-[1.65rem] leading-[1.45] tracking-tight text-text-sec">
-                <span class="reveal-line"><span class="reveal-line-inner" data-i18n="about_line_1">Realizzo siti web e applicazioni al confine tra</span></span>
-                <span class="reveal-line"><span class="reveal-line-inner" data-i18n="about_line_2">ingegneria solida e design ricercato.</span></span>
-                <span class="reveal-line"><span class="reveal-line-inner" data-i18n="about_line_3">Con oltre 5 anni di esperienza, la mia visione va</span></span>
-                <span class="reveal-line"><span class="reveal-line-inner" data-i18n="about_line_4">oltre la scrittura del codice: guido i clienti dal concept</span></span>
-                <span class="reveal-line"><span class="reveal-line-inner" data-i18n="about_line_5">al rilascio e coordino l'intero comparto operativo e</span></span>
-                <span class="reveal-line"><span class="reveal-line-inner" data-i18n="about_line_6">gestionale IT, offrendo soluzioni digitali complete</span></span>
-                <span class="reveal-line"><span class="reveal-line-inner" data-i18n="about_line_7">ed end-to-end pronte per il mercato.</span></span>
-            </p>
-            <div class="h-line mt-12 md:mt-16"><div class="h-line-fill" id="aboutLine"></div></div>
-        </div>
-        <div class="lg:col-span-4 lg:col-start-9 flex flex-col justify-end gap-8 md:gap-10 pt-8 lg:pt-0">
-            <div class="stat-item" data-target="5"><div class="stat-num text-text-sec">0</div><div class="text-[10px] uppercase tracking-[0.2em] text-text-ter mt-1.5" data-i18n="stat_years">Anni di Esperienza</div></div>
-            <div class="stat-item" data-target="40"><div class="stat-num text-text-sec">0</div><div class="text-[10px] uppercase tracking-[0.2em] text-text-ter mt-1.5" data-i18n="stat_projects">Progetti Rilasciati</div></div>
-            <div class="stat-item" data-target="15"><div class="stat-num text-text-sec">0</div><div class="text-[10px] uppercase tracking-[0.2em] text-text-ter mt-1.5" data-i18n="stat_tech">Tech Stack</div></div>
-        </div>
-    </div>
-</section>
-
-<!-- Approach (Sticky) -->
-<section id="approach" class="relative">
-    <div class="approach-wrapper">
-        <div class="approach-sticky sticky top-0 flex items-center px-6 md:px-10 lg:px-16 overflow-hidden">
-            <div class="w-full grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 items-center">
-                <div class="md:col-span-4 relative">
-                    <span class="text-[10px] uppercase tracking-[0.3em] text-text-ter block mb-6" data-i18n="approach_label">( How I Work )</span>
-                    <div class="step-number" id="stepNumber">01</div>
-                </div>
-                <div class="md:col-span-7 md:col-start-6 relative" style="min-height:180px">
-                    <div class="approach-step">
-                        <h3 class="font-display font-bold text-xl md:text-3xl lg:text-4xl tracking-tight mb-3 md:mb-4" data-i18n="approach_s1_title">Understand</h3>
-                        <p class="text-text-sec text-sm md:text-base lg:text-lg leading-relaxed max-w-lg" data-i18n="approach_s1_desc">Ogni grande prodotto nasce da una comprensione profonda. Analizzo requisiti, esigenze degli utenti e vincoli tecnici per tracciare la strada ideale.</p>
-                    </div>
-                    <div class="approach-step">
-                        <h3 class="font-display font-bold text-xl md:text-3xl lg:text-4xl tracking-tight mb-3 md:mb-4" data-i18n="approach_s2_title">Architect</h3>
-                        <p class="text-text-sec text-sm md:text-base lg:text-lg leading-relaxed max-w-lg" data-i18n="approach_s2_desc">Un'architettura pulita è il fondamento del software scalabile. Progetto sistemi manutenibili, testabili e pronti ad evolvere nel tempo.</p>
-                    </div>
-                    <div class="approach-step">
-                        <h3 class="font-display font-bold text-xl md:text-3xl lg:text-4xl tracking-tight mb-3 md:mb-4" data-i18n="approach_s3_title">Build</h3>
-                        <p class="text-text-sec text-sm md:text-base lg:text-lg leading-relaxed max-w-lg" data-i18n="approach_s3_desc">Scrivere codice è artigianato digitale. Ogni riga è intenzionale: performante, accessibile e manutenibile, utilizzando strumenti moderni.</p>
-                    </div>
-                    <div class="approach-step">
-                        <h3 class="font-display font-bold text-xl md:text-3xl lg:text-4xl tracking-tight mb-3 md:mb-4" data-i18n="approach_s4_title">Refine</h3>
-                        <p class="text-text-sec text-sm md:text-base lg:text-lg leading-relaxed max-w-lg" data-i18n="approach_s4_desc">L'ultimo 10% fa tutta la differenza. Ottimizzo le performance, rifinisco le micro-interazioni e curo ogni minimo dettaglio prima del rilascio.</p>
-                    </div>
-                </div>
+<!-- Work / Featured Projects Grid -->
+<section id="work" class="py-16 md:py-24 px-6 md:px-10 lg:px-16">
+    <div class="max-w-6xl">
+        <div class="mb-8 md:mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div>
+                <span class="text-[10px] uppercase tracking-[0.3em] text-text-ter block mb-3" data-i18n="work_label">( Selected Work )</span>
+                <h2 class="font-display font-extrabold text-2xl md:text-4xl lg:text-5xl tracking-tight reveal-line"><span class="reveal-line-inner" data-i18n="work_title">Progetti in Evidenza</span></h2>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap" role="tablist" aria-label="Filtra progetti">
+                <button type="button" class="work-filter-btn active hoverable" data-filter="featured" data-i18n="work_filter_featured">In Evidenza (3)</button>
+                <button type="button" class="work-filter-btn hoverable" data-filter="all" data-i18n="work_filter_all">Tutti (7)</button>
+                <button type="button" class="work-filter-btn hoverable" data-filter="web" data-i18n="work_filter_web">Web</button>
+                <button type="button" class="work-filter-btn hoverable" data-filter="systems" data-i18n="work_filter_systems">App &amp; IT</button>
             </div>
         </div>
-    </div>
-</section>
 
-<!-- Work -->
-<section id="work" class="work-wrapper">
-    <div class="work-section pb-6 md:pb-10 pt-10 md:pt-16">
-    <div class="px-6 md:px-10 lg:px-16 mb-8 md:mb-14 flex items-end justify-between flex-wrap gap-4">
-        <div>
-            <span class="text-[10px] uppercase tracking-[0.3em] text-text-ter block mb-3" data-i18n="work_label">( Selected Work )</span>
-            <h2 class="font-display font-extrabold text-2xl md:text-4xl lg:text-5xl tracking-tight reveal-line"><span class="reveal-line-inner" data-i18n="work_title">Featured Projects</span></h2>
+        <div class="work-grid grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7" id="workGrid">
+            <!-- Flagship Project (Full-Width Featured) -->
+            <article class="work-card work-card-featured md:col-span-2 hoverable" data-project-id="maritime-logistics" data-category="systems" data-featured="true">
+                <div class="work-card-media">
+                    <img src="assets/projects/venezia-app/rete-login.webp" alt="Gestionale Logistica Marittima" decoding="async" style="object-position: 50% 15%;">
+                    <span class="work-card-cat">iOS / macOS / Web PWA</span>
+                    <span class="work-card-featured-badge" data-i18n="work_featured_badge">Flagship</span>
+                </div>
+                <div class="work-card-info">
+                    <div class="work-card-body">
+                        <h3 class="font-display font-bold text-xl md:text-2xl lg:text-3xl tracking-tight mb-2.5">Gestionale Logistica Marittima</h3>
+                        <p class="text-text-sec text-xs md:text-sm leading-relaxed">Suite logistica multipiattaforma per lavori marittimi e terrestri (iOS/macOS nativo + Web App PWA Windows/Android) con MapKit JS 3D, navigatore canali Dijkstra, Supabase e Cloudflare R2.</p>
+                        <div class="work-card-tags"><span class="work-card-tag">Next.js 16</span><span class="work-card-tag">Swift</span><span class="work-card-tag">MapKit JS</span><span class="work-card-tag">Supabase</span><span class="work-card-tag">Cloudflare R2</span></div>
+                    </div>
+                    <div class="work-card-footer">
+                        <span class="work-card-cta">
+                            <span data-i18n="work_case_study">Apri Case Study</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-text-ter">2023 — 2026</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Villa Timea -->
+            <article class="work-card hoverable" data-project-id="villa-timea" data-category="web" data-featured="true">
+                <div class="work-card-media">
+                    <img src="assets/projects/villa-tom/cover.webp" alt="Villa Timea — Marsala" decoding="async" style="object-position: 50% 66%;">
+                    <span class="work-card-cat">Web / Hospitality</span>
+                    <a href="https://www.villatimea.it" target="_blank" rel="noopener noreferrer" class="work-card-external-link hoverable" onclick="event.stopPropagation();" title="Visita il sito live" aria-label="Visita il sito live Villa Timea">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </a>
+                </div>
+                <div class="work-card-info">
+                    <div class="work-card-body">
+                        <h3 class="font-display font-bold text-lg md:text-xl tracking-tight mb-2">Villa Timea — Marsala</h3>
+                        <p class="text-text-sec text-xs md:text-sm leading-relaxed">Sito ufficiale multilingua (IT/EN/DE) per villa panoramica vista Egadi: galleria zoom 3.5x, mappa Leaflet interattiva e prenotazione diretta.</p>
+                        <div class="work-card-tags"><span class="work-card-tag">HTML5</span><span class="work-card-tag">CSS3</span><span class="work-card-tag">JavaScript</span><span class="work-card-tag">Leaflet</span><span class="work-card-tag">i18n</span></div>
+                    </div>
+                    <div class="work-card-footer">
+                        <span class="work-card-cta">
+                            <span data-i18n="work_case_study">Apri Case Study</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-text-ter">2026</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Tourist Guide Website -->
+            <article class="work-card hoverable" data-project-id="tour-guide" data-category="web" data-featured="true">
+                <div class="work-card-media">
+                    <img src="assets/projects/tour-guide/cover.webp" alt="Guida Turistica App" decoding="async">
+                    <span class="work-card-cat">Web / Presentazione</span>
+                    <a href="https://veniceguide.github.io" target="_blank" rel="noopener noreferrer" class="work-card-external-link hoverable" onclick="event.stopPropagation();" title="Visita il sito live" aria-label="Visita il sito live Tourist Guide Website">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </a>
+                </div>
+                <div class="work-card-info">
+                    <div class="work-card-body">
+                        <h3 class="font-display font-bold text-lg md:text-xl tracking-tight mb-2">Tourist Guide Website</h3>
+                        <p class="text-text-sec text-xs md:text-sm leading-relaxed">Web app multilingua con login riservato per ascolto tracce audio offline, mappe e PDF informativi.</p>
+                        <div class="work-card-tags"><span class="work-card-tag">HTML</span><span class="work-card-tag">CSS</span><span class="work-card-tag">JavaScript</span></div>
+                    </div>
+                    <div class="work-card-footer">
+                        <span class="work-card-cta">
+                            <span data-i18n="work_case_study">Apri Case Study</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-text-ter">2026</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Matrix VoIP Network -->
+            <article class="work-card work-card-extra hoverable" data-project-id="matrix-voip" data-category="systems" data-featured="false">
+                <div class="work-card-media">
+                    <img src="assets/projects/matrix-voip/cover.webp" alt="Matrix VoIP Network" loading="lazy" decoding="async">
+                    <span class="work-card-cat">DevOps / Networking</span>
+                </div>
+                <div class="work-card-info">
+                    <div class="work-card-body">
+                        <h3 class="font-display font-bold text-lg md:text-xl tracking-tight mb-2">Matrix VoIP Network</h3>
+                        <p class="text-text-sec text-xs md:text-sm leading-relaxed">Infrastruttura di comunicazione privata su dominio personale con PBX, Matrix ed Element, orchestrata con Docker e resa invisibile da Tailscale.</p>
+                        <div class="work-card-tags"><span class="work-card-tag">Docker</span><span class="work-card-tag">Matrix</span><span class="work-card-tag">Tailscale</span><span class="work-card-tag">Element</span></div>
+                    </div>
+                    <div class="work-card-footer">
+                        <span class="work-card-cta">
+                            <span data-i18n="work_case_study">Apri Case Study</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-text-ter">2025</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Vecchio Portfolio -->
+            <article class="work-card work-card-extra hoverable" data-project-id="old-portfolio" data-category="web" data-featured="false">
+                <div class="work-card-media">
+                    <img src="assets/projects/old-portfolio/card-cover.webp" alt="Vecchio Portfolio" loading="lazy" decoding="async">
+                    <span class="work-card-cat">Web / Portfolio</span>
+                    <a href="https://webauth-38128.web.app" target="_blank" rel="noopener noreferrer" class="work-card-external-link hoverable" onclick="event.stopPropagation();" title="Visita il sito live" aria-label="Visita il sito live Vecchio Portfolio">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </a>
+                </div>
+                <div class="work-card-info">
+                    <div class="work-card-body">
+                        <h3 class="font-display font-bold text-lg md:text-xl tracking-tight mb-2">Vecchio Portfolio</h3>
+                        <p class="text-text-sec text-xs md:text-sm leading-relaxed">Il mio precedente portfolio personale, ancora attivo come archivio storico dei miei primi lavori e della mia evoluzione tecnica.</p>
+                        <div class="work-card-tags"><span class="work-card-tag">HTML</span><span class="work-card-tag">CSS</span><span class="work-card-tag">JS</span></div>
+                    </div>
+                    <div class="work-card-footer">
+                        <span class="work-card-cta">
+                            <span data-i18n="work_case_study">Apri Case Study</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-text-ter">2021 — 2024</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Sito Personale Alpha -->
+            <article class="work-card work-card-extra hoverable" data-project-id="personal-alpha" data-category="web" data-featured="false">
+                <div class="work-card-media">
+                    <img src="project_placeholder.svg" alt="Progetto Personale 1" loading="lazy" decoding="async">
+                    <span class="work-card-cat">Web / Personale</span>
+                </div>
+                <div class="work-card-info">
+                    <div class="work-card-body">
+                        <h3 class="font-display font-bold text-lg md:text-xl tracking-tight mb-2">Sito Personale Alpha</h3>
+                        <p class="text-text-sec text-xs md:text-sm leading-relaxed">Sito web personale sviluppato per testare nuove tecnologie e gestire contenuti in maniera dinamica.</p>
+                        <div class="work-card-tags"><span class="work-card-tag">React</span><span class="work-card-tag">Tailwind</span></div>
+                    </div>
+                    <div class="work-card-footer">
+                        <span class="work-card-cta">
+                            <span data-i18n="work_case_study">Apri Case Study</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-text-ter">Lab</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Sito Personale Beta -->
+            <article class="work-card work-card-extra hoverable" data-project-id="personal-beta" data-category="web" data-featured="false">
+                <div class="work-card-media">
+                    <img src="project_placeholder.svg" alt="Progetto Personale 2" loading="lazy" decoding="async">
+                    <span class="work-card-cat">Web / Personale</span>
+                </div>
+                <div class="work-card-info">
+                    <div class="work-card-body">
+                        <h3 class="font-display font-bold text-lg md:text-xl tracking-tight mb-2">Sito Personale Beta</h3>
+                        <p class="text-text-sec text-xs md:text-sm leading-relaxed">Applicazione web sperimentale incentrata su layout innovativi e prestazioni di alto livello.</p>
+                        <div class="work-card-tags"><span class="work-card-tag">Next.js</span><span class="work-card-tag">GSAP</span></div>
+                    </div>
+                    <div class="work-card-footer">
+                        <span class="work-card-cta">
+                            <span data-i18n="work_case_study">Apri Case Study</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-text-ter">Lab</span>
+                    </div>
+                </div>
+            </article>
         </div>
-        <div class="flex items-center gap-4">
-            <button id="toggleProjectsBtn" class="group inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/10 text-text-sec hover:text-white text-xs tracking-wider uppercase transition-all duration-300 hoverable">
+
+        <div class="mt-8 flex items-center justify-between flex-wrap gap-4">
+            <button id="toggleProjectsBtn" class="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/10 text-text-sec hover:text-white text-xs tracking-wider uppercase transition-all duration-300 hoverable">
                 <span id="toggleProjectsText" data-i18n="work_toggle_all">Mostra tutti (7)</span>
                 <svg id="toggleProjectsIcon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition-transform duration-300"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <span class="hidden md:block text-[10px] uppercase tracking-[0.2em] text-text-ter">2021 — 2026</span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-text-ter">2021 — 2026</span>
         </div>
-    </div>
-    <div class="work-track pl-6 md:pl-10 lg:pl-16">
-        <div class="work-card hoverable" data-project-id="villa-timea">
-            <img src="assets/projects/villa-tom/cover.webp" alt="Villa Timea — Marsala" decoding="async" style="object-position: 50% 66%;">
-            <span class="work-card-cat">Web / Hospitality</span>
-            <a href="https://www.villatimea.it" target="_blank" rel="noopener noreferrer" class="work-card-external-link hoverable" onclick="event.stopPropagation();" title="Visita il sito live" aria-label="Visita il sito live Villa Timea">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </a>
-            <div class="work-card-overlay"></div>
-            <div class="work-card-info">
-                <h3 class="font-display font-bold text-lg md:text-2xl tracking-tight mb-1.5">Villa Timea — Marsala</h3>
-                <p class="text-text-sec text-xs md:text-sm">Sito ufficiale multilingua (IT/EN/DE) per villa panoramica vista Egadi: galleria zoom 3.5x, mappa Leaflet interattiva e prenotazione diretta.</p>
-                <div class="work-card-tags"><span class="work-card-tag">HTML5</span><span class="work-card-tag">CSS3</span><span class="work-card-tag">JavaScript</span><span class="work-card-tag">Leaflet</span><span class="work-card-tag">i18n</span></div>
-            </div>
-        </div>
-        <div class="work-card hoverable" data-project-id="tour-guide">
-            <img src="assets/projects/tour-guide/cover.webp" alt="Guida Turistica App" decoding="async">
-            <span class="work-card-cat">Web / Presentazione</span>
-            <a href="https://veniceguide.github.io" target="_blank" rel="noopener noreferrer" class="work-card-external-link hoverable" onclick="event.stopPropagation();" title="Visita il sito live" aria-label="Visita il sito live Tourist Guide Website">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </a>
-            <div class="work-card-overlay"></div>
-            <div class="work-card-info">
-                <h3 class="font-display font-bold text-lg md:text-2xl tracking-tight mb-1.5">Tourist Guide Website</h3>
-                <p class="text-text-sec text-xs md:text-sm">Web app multilingua con login riservato per ascolto tracce audio offline, mappe e PDF informativi.</p>
-                <div class="work-card-tags"><span class="work-card-tag">HTML</span><span class="work-card-tag">CSS</span><span class="work-card-tag">JavaScript</span></div>
-            </div>
-        </div>
-        <div class="work-card hoverable" data-project-id="maritime-logistics">
-            <img src="assets/projects/venezia-app/rete-login.webp" alt="Gestionale Logistica Marittima" decoding="async" style="object-position: 50% 10%;">
-            <span class="work-card-cat">iOS / macOS / Web PWA</span>
-            <div class="work-card-overlay"></div>
-            <div class="work-card-info">
-                <h3 class="font-display font-bold text-lg md:text-2xl tracking-tight mb-1.5">Gestionale Logistica Marittima</h3>
-                <p class="text-text-sec text-xs md:text-sm">Suite logistica multipiattaforma per lavori marittimi e terrestri (iOS/macOS nativo + Web App PWA Windows/Android) con MapKit JS 3D, navigatore canali Dijkstra, Supabase e Cloudflare R2.</p>
-                <div class="work-card-tags"><span class="work-card-tag">Next.js 16</span><span class="work-card-tag">Swift</span><span class="work-card-tag">MapKit JS</span><span class="work-card-tag">Supabase</span><span class="work-card-tag">Cloudflare R2</span></div>
-            </div>
-        </div>
-        <div class="work-card work-card-extra hoverable" data-project-id="old-portfolio">
-            <img src="assets/projects/old-portfolio/card-cover.webp" alt="Vecchio Portfolio" loading="lazy" decoding="async">
-            <span class="work-card-cat">Web / Portfolio</span>
-            <a href="https://webauth-38128.web.app" target="_blank" rel="noopener noreferrer" class="work-card-external-link hoverable" onclick="event.stopPropagation();" title="Visita il sito live" aria-label="Visita il sito live Vecchio Portfolio">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </a>
-            <div class="work-card-overlay"></div>
-            <div class="work-card-info">
-                <h3 class="font-display font-bold text-lg md:text-2xl tracking-tight mb-1.5">Vecchio Portfolio</h3>
-                <p class="text-text-sec text-xs md:text-sm">Il mio precedente portfolio personale, ancora attivo come archivio storico dei miei primi lavori e della mia evoluzione tecnica.</p>
-                <div class="work-card-tags"><span class="work-card-tag">HTML</span><span class="work-card-tag">CSS</span><span class="work-card-tag">JS</span></div>
-            </div>
-        </div>
-        <div class="work-card work-card-extra hoverable" data-project-id="matrix-voip">
-            <img src="assets/projects/matrix-voip/cover.webp" alt="Matrix VoIP Network" loading="lazy" decoding="async">
-            <span class="work-card-cat">DevOps / Networking</span>
-            <div class="work-card-overlay"></div>
-            <div class="work-card-info">
-                <h3 class="font-display font-bold text-lg md:text-2xl tracking-tight mb-1.5">Matrix VoIP Network</h3>
-                <p class="text-text-sec text-xs md:text-sm">Infrastruttura di comunicazione privata su dominio personale con PBX, Matrix ed Element, orchestrata con Docker e resa invisibile da Tailscale.</p>
-                <div class="work-card-tags"><span class="work-card-tag">Docker</span><span class="work-card-tag">Matrix</span><span class="work-card-tag">Tailscale</span><span class="work-card-tag">Element</span></div>
-            </div>
-        </div>
-        <div class="work-card work-card-extra hoverable" data-project-id="personal-alpha">
-            <img src="project_placeholder.svg" alt="Progetto Personale 1" loading="lazy" decoding="async">
-            <span class="work-card-cat">Web / Personale</span>
-            <div class="work-card-overlay"></div>
-            <div class="work-card-info">
-                <h3 class="font-display font-bold text-lg md:text-2xl tracking-tight mb-1.5">Sito Personale Alpha</h3>
-                <p class="text-text-sec text-xs md:text-sm">Sito web personale sviluppato per testare nuove tecnologie e gestire contenuti in maniera dinamica.</p>
-                <div class="work-card-tags"><span class="work-card-tag">React</span><span class="work-card-tag">Tailwind</span></div>
-            </div>
-        </div>
-        <div class="work-card work-card-extra hoverable" data-project-id="personal-beta">
-            <img src="project_placeholder.svg" alt="Progetto Personale 2" loading="lazy" decoding="async">
-            <span class="work-card-cat">Web / Personale</span>
-            <div class="work-card-overlay"></div>
-            <div class="work-card-info">
-                <h3 class="font-display font-bold text-lg md:text-2xl tracking-tight mb-1.5">Sito Personale Beta</h3>
-                <p class="text-text-sec text-xs md:text-sm">Applicazione web sperimentale incentrata su layout innovativi e prestazioni di alto livello.</p>
-                <div class="work-card-tags"><span class="work-card-tag">Next.js</span><span class="work-card-tag">GSAP</span></div>
-            </div>
-        </div>
-        <div class="w-px md:w-4 lg:w-10 flex-shrink-0" aria-hidden="true"></div>
-    </div>
     </div>
 </section>
 
 <!-- Skills -->
-<section id="skills" class="pt-20 md:pt-32 pb-10 md:pb-14 px-6 md:px-10 lg:px-16">
-    <div class="mb-12 md:mb-16">
+<section id="skills" class="py-16 md:py-24 px-6 md:px-10 lg:px-16 border-t border-white/[0.04]">
+    <div class="max-w-6xl">
+    <div class="mb-10 md:mb-14">
         <span class="text-[10px] uppercase tracking-[0.3em] text-text-ter block mb-3" data-i18n="skills_label">( Tech Stack )</span>
         <h2 class="font-display font-extrabold text-2xl md:text-4xl lg:text-5xl tracking-tight reveal-line"><span class="reveal-line-inner" data-i18n="skills_title">Skills & Tools</span></h2>
     </div>
-    <div class="max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-7">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-7">
         <!-- Bento Card 1: Frontend & Mobile Architecture -->
         <div class="skill-bento-card rounded-2xl p-6 md:p-7 flex flex-col justify-between hoverable">
             <div>
@@ -1013,7 +1089,7 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
     </div>
 
     <!-- Certifications Subsection (Grouped by Family) -->
-    <div class="mt-12 md:mt-16 pt-8 md:pt-10 border-t border-white/[0.06] max-w-5xl">
+    <div class="mt-12 md:mt-16 pt-8 md:pt-10 border-t border-white/[0.06]">
         <div class="mb-6 md:mb-8 flex flex-col md:flex-row md:items-end justify-between gap-3">
             <div>
                 <span class="text-[10px] uppercase tracking-[0.3em] text-text-ter block mb-2" data-i18n="certs_label">( Credentials )</span>
@@ -1131,10 +1207,11 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
             </div>
         </div>
     </div>
+    </div>
 </section>
 
 <!-- Experience -->
-<section id="experience" class="pt-12 md:pt-16 pb-20 md:pb-32 px-6 md:px-10 lg:px-16">
+<section id="experience" class="py-16 md:py-24 px-6 md:px-10 lg:px-16 border-t border-white/[0.04]">
     <div class="mb-12 md:mb-16">
         <span class="text-[10px] uppercase tracking-[0.3em] text-text-ter block mb-3" data-i18n="experience_label">( Experience )</span>
         <h2 class="font-display font-extrabold text-2xl md:text-4xl lg:text-5xl tracking-tight reveal-line"><span class="reveal-line-inner" data-i18n="experience_title">Where I've Worked</span></h2>
@@ -1188,7 +1265,7 @@ tailwind.config={theme:{extend:{fontFamily:{display:['Syne','sans-serif'],body:[
 </section>
 
 <!-- CTA -->
-<section id="contact" class="py-24 md:py-40 px-6 md:px-10 lg:px-16 overflow-hidden">
+<section id="contact" class="py-20 md:py-32 px-6 md:px-10 lg:px-16 overflow-hidden border-t border-white/[0.04]">
     <div class="text-center">
         <span class="text-[10px] uppercase tracking-[0.3em] text-text-ter block mb-4 md:mb-6" data-i18n="cta_label">( Get In Touch )</span>
         

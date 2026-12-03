@@ -110,12 +110,15 @@ initThemeEngine();
 // ==================== 1B. MULTI-LANGUAGE TRANSLATION ENGINE ====================
 const TRANSLATIONS = {
     it: {
-        nav_about: "About",
-        nav_approach: "Approach",
-        nav_work: "Work",
-        nav_skills: "Skills",
-        nav_experience: "Experience",
-        nav_contact: "Contact",
+        nav_work: "Progetti",
+        nav_skills: "Competenze",
+        nav_experience: "Esperienza",
+        nav_contact: "Contatti",
+        rail_hero: "Intro",
+        rail_work: "Progetti",
+        rail_skills: "Competenze",
+        rail_experience: "Esperienza",
+        rail_contact: "Contatti",
         theme_menu_header: "Tonalità di Colore",
         theme_btn_text: "Palette",
         lang_select_title: "Seleziona Lingua",
@@ -130,28 +133,14 @@ const TRANSLATIONS = {
         ],
         hero_subtitle: "Developer &bull; Creative Technologist &bull; Based in Venice, Italy",
         hero_scroll: "Scroll",
-        about_label: "( About )",
-        about_line_1: "Realizzo siti web e applicazioni al confine tra",
-        about_line_2: "ingegneria solida e design ricercato.",
-        about_line_3: "Con oltre 5 anni di esperienza, la mia visione va",
-        about_line_4: "oltre la scrittura del codice: guido i clienti dal concept",
-        about_line_5: "al rilascio e coordino l'intero comparto operativo e",
-        about_line_6: "gestionale IT, offrendo soluzioni digitali complete",
-        about_line_7: "ed end-to-end pronte per il mercato.",
-        stat_years: "Anni di Esperienza",
-        stat_projects: "Progetti Rilasciati",
-        stat_tech: "Tech Stack",
-        approach_label: "( How I Work )",
-        approach_s1_title: "Understand",
-        approach_s1_desc: "Ogni grande prodotto nasce da una comprensione profonda. Analizzo requisiti, esigenze degli utenti e vincoli tecnici per tracciare la strada ideale.",
-        approach_s2_title: "Architect",
-        approach_s2_desc: "Un'architettura pulita è il fondamento del software scalabile. Progetto sistemi manutenibili, testabili e pronti ad evolvere nel tempo.",
-        approach_s3_title: "Build",
-        approach_s3_desc: "Scrivere codice è artigianato digitale. Ogni riga è intenzionale: performante, accessibile e manutenibile, utilizzando strumenti moderni.",
-        approach_s4_title: "Refine",
-        approach_s4_desc: "L'ultimo 10% fa tutta la differenza. Ottimizzo le performance, rifinisco le micro-interazioni e curo ogni minimo dettaglio prima del rilascio.",
         work_label: "( Selected Work )",
-        work_title: "Featured Projects",
+        work_title: "Progetti in Evidenza",
+        work_filter_featured: "In Evidenza (3)",
+        work_filter_all: "Tutti (7)",
+        work_filter_web: "Web",
+        work_filter_systems: "App & IT",
+        work_featured_badge: "Flagship",
+        work_case_study: "Apri Case Study",
         work_toggle_all: "Mostra tutti (7)",
         work_toggle_less: "Mostra meno",
         skills_label: "( Tech Stack )",
@@ -227,12 +216,15 @@ const TRANSLATIONS = {
         loader_ready: "Pronto"
     },
     en: {
-        nav_about: "About",
-        nav_approach: "Approach",
-        nav_work: "Work",
+        nav_work: "Projects",
         nav_skills: "Skills",
         nav_experience: "Experience",
         nav_contact: "Contact",
+        rail_hero: "Intro",
+        rail_work: "Projects",
+        rail_skills: "Skills",
+        rail_experience: "Experience",
+        rail_contact: "Contact",
         theme_menu_header: "Color Palette",
         theme_btn_text: "Palette",
         lang_select_title: "Select Language",
@@ -247,28 +239,14 @@ const TRANSLATIONS = {
         ],
         hero_subtitle: "Developer &bull; Creative Technologist &bull; Based in Venice, Italy",
         hero_scroll: "Scroll",
-        about_label: "( About )",
-        about_line_1: "I build websites and applications that sit at the",
-        about_line_2: "intersection of clean engineering and thoughtful design.",
-        about_line_3: "With 5+ years of experience, my focus goes",
-        about_line_4: "beyond writing code: I guide clients from concept",
-        about_line_5: "to launch and oversee the entire operational and",
-        about_line_6: "managerial side of the IT department, delivering",
-        about_line_7: "comprehensive, end-to-end digital solutions.",
-        stat_years: "Years Experience",
-        stat_projects: "Projects Shipped",
-        stat_tech: "Tech Stack",
-        approach_label: "( How I Work )",
-        approach_s1_title: "Understand",
-        approach_s1_desc: "Every great product starts with deep understanding. I dive into requirements, user needs, and technical constraints to map the optimal path forward.",
-        approach_s2_title: "Architect",
-        approach_s2_desc: "Clean architecture is the foundation of scalable software. I design systems that are maintainable, testable, and built to evolve with your product.",
-        approach_s3_title: "Build",
-        approach_s3_desc: "Writing code is craftsmanship. Every line is intentional — performant, accessible, and maintainable. I build with modern tools and proven patterns.",
-        approach_s4_title: "Refine",
-        approach_s4_desc: "The last 10% makes all the difference. I optimize performance, polish interactions, and ensure every detail meets the highest standard before delivery.",
         work_label: "( Selected Work )",
         work_title: "Featured Projects",
+        work_filter_featured: "Featured (3)",
+        work_filter_all: "All (7)",
+        work_filter_web: "Web",
+        work_filter_systems: "Apps & IT",
+        work_featured_badge: "Flagship",
+        work_case_study: "View Case Study",
         work_toggle_all: "Show all (7)",
         work_toggle_less: "Show less",
         skills_label: "( Tech Stack )",
@@ -344,12 +322,15 @@ const TRANSLATIONS = {
         loader_ready: "Ready"
     },
     es: {
-        nav_about: "Sobre mí",
-        nav_approach: "Método",
         nav_work: "Proyectos",
         nav_skills: "Habilidades",
         nav_experience: "Experiencia",
         nav_contact: "Contacto",
+        rail_hero: "Intro",
+        rail_work: "Proyectos",
+        rail_skills: "Habilidades",
+        rail_experience: "Experiencia",
+        rail_contact: "Contacto",
         theme_menu_header: "Paleta de Colores",
         theme_btn_text: "Paleta",
         lang_select_title: "Seleccionar Idioma",
@@ -364,28 +345,14 @@ const TRANSLATIONS = {
         ],
         hero_subtitle: "Desarrollador &bull; Tecnólogo Creativo &bull; Basado en Venecia, Italia",
         hero_scroll: "Desplazar",
-        about_label: "( Sobre mí )",
-        about_line_1: "Desarrollo sitios web y aplicaciones en la",
-        about_line_2: "intersección entre ingeniería limpia y diseño reflexivo.",
-        about_line_3: "Con más de 5 años de experiencia, mi enfoque va",
-        about_line_4: "más allá de escribir código: guío a los clientes desde",
-        about_line_5: "el concepto al lanzamiento y coordino la gestión operativa",
-        about_line_6: "del departamento IT, brindando soluciones digitales",
-        about_line_7: "integrales y escalables de extremo a extremo.",
-        stat_years: "Años de Experiencia",
-        stat_projects: "Proyectos Entregados",
-        stat_tech: "Stack Tecnológico",
-        approach_label: "( Mi Método )",
-        approach_s1_title: "Comprender",
-        approach_s1_desc: "Cada gran producto comienza con una comprensión profunda. Analizo requerimientos, necesidades de usuario y restricciones técnicas para trazar el camino óptimo.",
-        approach_s2_title: "Arquitectura",
-        approach_s2_desc: "Una arquitectura limpia es la base de un software escalable. Diseño sistemas mantenibles, testeables y preparados para evolucionar con su producto.",
-        approach_s3_title: "Construir",
-        approach_s3_desc: "Escribir código es artesanía digital. Cada línea es intencional: de alto rendimiento, accesible y mantenible, utilizando herramientas modernas.",
-        approach_s4_title: "Perfeccionar",
-        approach_s4_desc: "El último 10% marca toda la diferencia. Optimizo el rendimiento, pulo las interacciones y cuido cada detalle antes del lanzamiento.",
         work_label: "( Proyectos Seleccionados )",
         work_title: "Proyectos Destacados",
+        work_filter_featured: "Destacados (3)",
+        work_filter_all: "Todos (7)",
+        work_filter_web: "Web",
+        work_filter_systems: "Apps & IT",
+        work_featured_badge: "Destacado",
+        work_case_study: "Ver Caso",
         work_toggle_all: "Mostrar todos (7)",
         work_toggle_less: "Mostrar menos",
         skills_label: "( Stack Tecnológico )",
@@ -470,6 +437,18 @@ let roles = ['Full-Stack Developer', 'Creative Technologist', 'Ingegnere iOS & S
 let rIdx = 0, cIdx = 0, deleting = false;
 let projectsExpanded = false;
 let expExpanded = false;
+const TRACKED_SECTIONS = [
+    { id: 'hero', num: '01', i18nKey: 'rail_hero', fallback: 'Intro' },
+    { id: 'work', num: '02', i18nKey: 'rail_work', fallback: 'Progetti' },
+    { id: 'skills', num: '03', i18nKey: 'rail_skills', fallback: 'Competenze' },
+    { id: 'experience', num: '04', i18nKey: 'rail_experience', fallback: 'Esperienza' },
+    { id: 'contact', num: '05', i18nKey: 'rail_contact', fallback: 'Contatti' }
+];
+let activeSectionId = 'hero';
+const sectionRail = document.getElementById('sectionRail');
+const mobileSectionPill = document.getElementById('mobileSectionPill');
+const mobileSectionNum = document.getElementById('mobileSectionNum');
+const mobileSectionLabel = document.getElementById('mobileSectionLabel');
 
 function setLanguage(lang) {
     if (!['it', 'en', 'es'].includes(lang)) lang = 'it';
@@ -544,9 +523,10 @@ function setLanguage(lang) {
     // Aggiorna schede progetti
     updateWorkCardsLanguage();
 
-    // Aggiorna testi bottoni toggle expand/collapse
+    // Aggiorna testi bottoni toggle expand/collapse e indicatore sezione attiva
     if (typeof updateProjectsToggleText === 'function') updateProjectsToggleText();
     if (typeof updateExpToggleText === 'function') updateExpToggleText();
+    if (typeof updateSectionSpyUI === 'function') updateSectionSpyUI();
 }
 
 // Inizializzazione Language Engine
@@ -772,10 +752,98 @@ if (isFinePointer && techCursor) {
     });
 }
 
-// ==================== 5. SCROLL PROGRESS ====================
+// ==================== 5. SCROLL PROGRESS & SIDE SECTION NAVIGATOR ====================
 const scrollProg = document.getElementById('scrollProgress');
+const mobileScrollProg = document.getElementById('mobileScrollProgress');
+
+function setRailHidden(hidden) {
+    if (sectionRail) sectionRail.classList.toggle('is-rail-hidden', hidden);
+    if (mobileSectionPill) mobileSectionPill.classList.toggle('is-rail-hidden', hidden);
+}
+
+function updateSectionSpyUI() {
+    const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.it;
+    const currentMeta = TRACKED_SECTIONS.find(s => s.id === activeSectionId) || TRACKED_SECTIONS[0];
+
+    document.querySelectorAll('.section-rail-item').forEach(btn => {
+        const isMatch = btn.getAttribute('data-section') === activeSectionId;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-current', isMatch ? 'location' : 'false');
+    });
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+        const href = link.getAttribute('href');
+        link.classList.toggle('active', href === `#${activeSectionId}`);
+    });
+
+    if (mobileSectionPill && mobileSectionNum && mobileSectionLabel) {
+        mobileSectionNum.textContent = `${currentMeta.num}/0${TRACKED_SECTIONS.length}`;
+        mobileSectionLabel.textContent = (dict && dict[currentMeta.i18nKey]) || currentMeta.fallback;
+        mobileSectionPill.classList.toggle('is-visible', activeSectionId !== 'hero');
+    }
+}
+
+function detectActiveSection() {
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const docH = document.documentElement.scrollHeight;
+    const winH = window.innerHeight;
+
+    if (scrollY + winH >= docH - 60) {
+        if (activeSectionId !== 'contact') {
+            activeSectionId = 'contact';
+            updateSectionSpyUI();
+        }
+        return;
+    }
+
+    const probeY = winH * 0.36;
+    let nextId = 'hero';
+    for (let i = 0; i < TRACKED_SECTIONS.length; i++) {
+        const el = document.getElementById(TRACKED_SECTIONS[i].id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= probeY) {
+            nextId = TRACKED_SECTIONS[i].id;
+        }
+    }
+
+    if (nextId !== activeSectionId) {
+        activeSectionId = nextId;
+        updateSectionSpyUI();
+    }
+}
+
+document.querySelectorAll('.section-rail-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-section');
+        if (!targetId) return;
+        const targetEl = targetId === 'hero' ? 0 : document.getElementById(targetId);
+        if (targetEl === null || targetEl === undefined) return;
+        lenisInstance.scrollTo(targetEl, {
+            duration: 1.1,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+        });
+    });
+});
+
+if (mobileSectionPill) {
+    mobileSectionPill.addEventListener('click', () => {
+        const idx = TRACKED_SECTIONS.findIndex(s => s.id === activeSectionId);
+        const nextMeta = TRACKED_SECTIONS[(idx + 1) % TRACKED_SECTIONS.length];
+        const targetEl = nextMeta.id === 'hero' ? 0 : document.getElementById(nextMeta.id);
+        if (targetEl === null || targetEl === undefined) return;
+        lenisInstance.scrollTo(targetEl, {
+            duration: 1.0,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+        });
+    });
+}
+
+updateSectionSpyUI();
+
 lenisInstance.on('scroll', ({ progress }) => {
     if (scrollProg) scrollProg.style.transform = `scaleY(${progress})`;
+    if (mobileScrollProg) mobileScrollProg.style.transform = `scaleX(${progress})`;
+    detectActiveSection();
 });
 
 // ==================== 6. MOBILE MENU ====================
@@ -789,6 +857,7 @@ if (menuToggle && mobileMenu) {
         mobileMenu.classList.toggle('open', menuOpen);
         mobileMenu.setAttribute('aria-hidden', String(!menuOpen));
         menuToggle.setAttribute('aria-expanded', String(menuOpen));
+        setRailHidden(menuOpen);
         menuToggle.innerHTML = menuOpen
             ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
             : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>';
@@ -800,6 +869,7 @@ if (menuToggle && mobileMenu) {
 
 function closeMobileMenu() {
     menuOpen = false;
+    setRailHidden(false);
     if (mobileMenu) {
         mobileMenu.classList.remove('open');
         mobileMenu.setAttribute('aria-hidden', 'true');
@@ -1415,7 +1485,6 @@ function initScrollAnimations() {
     // Text line reveals
     if (prefersReducedMotion) {
         gsap.set('.reveal-line-inner', { y: 0 });
-        gsap.set('#aboutLine', { scaleX: 1 });
     } else {
         gsap.utils.toArray('.reveal-line-inner').forEach(el => {
             gsap.to(el, {
@@ -1430,114 +1499,27 @@ function initScrollAnimations() {
                 }
             });
         });
-
-        // About draw line (GPU compositor-only scaleX, zero layout recalc)
-        gsap.to('#aboutLine', {
-            scaleX: 1,
-            duration: 1.4,
-            ease: 'power2.out',
-            force3D: true,
-            scrollTrigger: { trigger: '#aboutLine', start: 'top 85%', toggleActions: 'play none none none' }
-        });
     }
 
-    // Animated Stat Counters
-    document.querySelectorAll('.stat-item').forEach(item => {
-        const target = parseInt(item.dataset.target, 10);
-        const numEl = item.querySelector('.stat-num');
-        ScrollTrigger.create({
-            trigger: item,
-            start: 'top 88%',
-            once: true,
-            onEnter: () => {
-                gsap.to({ val: 0 }, {
-                    val: target,
-                    duration: 1.8,
-                    ease: 'power2.out',
-                    onUpdate: function () {
-                        numEl.textContent = Math.round(this.targets()[0].val) + '+';
-                    }
-                });
-            }
-        });
-    });
-
-    // ---- APPROACH STICKY SECTION ----
-    const approachWrapperEl = document.querySelector('.approach-wrapper');
-    const approachStickyEl = document.querySelector('.approach-sticky');
-    const steps = gsap.utils.toArray('.approach-step');
-    const stepNum = document.getElementById('stepNumber');
-
-    if (steps.length > 1 && approachWrapperEl) {
-        steps.forEach((s, i) => { if (i > 0) gsap.set(s, { y: 60, opacity: 0 }); });
-
-        const getApproachTravel = () => {
-            if (!approachWrapperEl || !approachStickyEl) return window.innerHeight * 3;
-            return Math.max(1, approachWrapperEl.offsetHeight - approachStickyEl.offsetHeight);
-        };
-
-        const aTl = gsap.timeline({
-            defaults: { force3D: true },
-            scrollTrigger: {
-                trigger: '.approach-wrapper',
-                start: 'top top',
-                end: () => `+=${getApproachTravel()}`,
-                scrub: scrollScrubMode,
-                invalidateOnRefresh: true
-            }
-        });
-
-        for (let i = 1; i < steps.length; i++) {
-            const pos = (i - 1) / (steps.length - 1);
-            aTl.to(steps[i - 1], { y: -50, opacity: 0, duration: 0.25, ease: 'none' }, pos);
-            if (stepNum) {
-                aTl.to(stepNum, { opacity: 0, y: -15, duration: 0.08, ease: 'none' }, pos);
-                const label = 'step' + i;
-                aTl.addLabel(label, pos + 0.1);
-                aTl.set(stepNum, { textContent: '0' + (i + 1) }, label);
-                aTl.to(stepNum, { opacity: 1, y: 0, duration: 0.08, ease: 'none' }, label);
-            }
-            aTl.to(steps[i], { y: 0, opacity: 1, duration: 0.25, ease: 'none' }, pos + 0.1);
-        }
-    }
-
-    // ---- HORIZONTAL WORK SCROLL ----
-    const workTrack = document.querySelector('.work-track');
-    const workWrapperEl = document.querySelector('.work-wrapper');
-    const workSectionEl = document.querySelector('.work-section');
-
-    function getWorkScrollDistance() {
-        if (!workTrack) return 0;
-        const viewportW = document.documentElement.clientWidth || window.innerWidth;
-        return Math.max(0, workTrack.scrollWidth - viewportW);
-    }
-
-    function syncWorkWrapperHeight() {
-        if (!workWrapperEl || !workTrack) return;
-        const dist = getWorkScrollDistance();
-        const stickyH = workSectionEl ? workSectionEl.offsetHeight : window.innerHeight;
-        workWrapperEl.style.height = `${Math.round(stickyH + dist)}px`;
-    }
-    window.syncWorkWrapperHeight = syncWorkWrapperHeight;
-
-    if (workTrack && workWrapperEl) {
-        syncWorkWrapperHeight();
-        const tween = gsap.to(workTrack, {
-            x: () => -getWorkScrollDistance(),
-            ease: 'none',
-            force3D: true
-        });
-
-        ScrollTrigger.create({
-            trigger: '.work-wrapper',
-            start: 'top top',
-            end: () => `+=${Math.max(1, getWorkScrollDistance())}`,
-            animation: tween,
-            scrub: scrollScrubMode,
-            invalidateOnRefresh: true,
-            onRefreshInit: () => {
-                syncWorkWrapperHeight();
-            }
+    // ---- WORK GRID REVEAL ----
+    if (!prefersReducedMotion) {
+        gsap.utils.toArray('#workGrid .work-card:not(.work-card-extra)').forEach((card, i) => {
+            gsap.from(card, {
+                y: 28,
+                opacity: 0,
+                duration: 0.7,
+                ease: 'power3.out',
+                force3D: true,
+                delay: i * 0.08,
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 90%',
+                    toggleActions: 'play none none none'
+                },
+                onComplete: () => {
+                    gsap.set(card, { clearProps: 'transform,opacity' });
+                }
+            });
         });
     }
 
@@ -1545,17 +1527,17 @@ function initScrollAnimations() {
     if (!prefersReducedMotion) {
         gsap.utils.toArray('.skill-bento-card').forEach((card, i) => {
             gsap.from(card, {
-                y: 35,
+                y: 30,
                 opacity: 0,
-                duration: 0.8,
+                duration: 0.7,
                 ease: 'power3.out',
                 force3D: true,
                 scrollTrigger: {
                     trigger: card,
-                    start: 'top 88%',
+                    start: 'top 90%',
                     toggleActions: 'play none none none'
                 },
-                delay: (i % 2) * 0.12,
+                delay: (i % 2) * 0.1,
                 onStart: () => card.classList.add('is-revealing'),
                 onComplete: () => {
                     card.classList.remove('is-revealing');
@@ -1592,24 +1574,9 @@ function initScrollAnimations() {
         });
     });
 
-    // ---- CTA SCALE EFFECT ----
-    if (!prefersReducedMotion) {
-        gsap.to('.cta-text', {
-            scale: 0.9,
-            opacity: 0.4,
-            ease: 'none',
-            force3D: true,
-            scrollTrigger: {
-                trigger: '#contact',
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: scrollScrubMode
-            }
-        });
-    }
-
-    // Init project overlay & cards
+    // Init project overlay, filters & active section state
     initProjectOverlayLogic();
+    detectActiveSection();
 }
 
 // ==================== 11. PROJECT OVERLAY & MODAL LOGIC ====================
@@ -1760,6 +1727,7 @@ function initProjectOverlayLogic() {
 
             // Stop main Lenis and slide in overlay
             lenisInstance.stop();
+            setRailHidden(true);
             gsap.set(overlay, { display: 'flex', yPercent: 100 });
             overlayScrollArea.scrollTop = 0;
 
@@ -1793,6 +1761,7 @@ function initProjectOverlayLogic() {
             onComplete: () => {
                 gsap.set(overlay, { display: 'none' });
                 lenisInstance.start();
+                setRailHidden(false);
                 if (techCursor) {
                     techCursor.style.opacity = '1';
                     if (isFinePointer) document.body.classList.add('has-custom-cursor');
@@ -1882,14 +1851,13 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isLightboxOpen) closeLightbox();
 });
 
-// ==================== 13. EXPAND / COLLAPSE SECTIONS ====================
-// Projects Expand / Collapse
+// ==================== 13. PROJECT FILTERS & EXPAND / COLLAPSE SECTIONS ====================
 const toggleProjectsBtn = document.getElementById('toggleProjectsBtn');
-const toggleProjectsText = document.getElementById('toggleProjectsText');
 const toggleProjectsIcon = document.getElementById('toggleProjectsIcon');
-const extraCards = document.querySelectorAll('.work-card-extra');
-const workWrapper = document.querySelector('.work-wrapper');
-const allWorkCards = document.querySelectorAll('.work-card');
+const allWorkCards = document.querySelectorAll('#workGrid .work-card');
+const workFilterBtns = document.querySelectorAll('.work-filter-btn');
+const workSectionEl = document.getElementById('work');
+let currentWorkFilter = 'featured';
 
 function updateProjectsToggleText() {
     const el = document.getElementById('toggleProjectsText');
@@ -1898,54 +1866,73 @@ function updateProjectsToggleText() {
     el.textContent = projectsExpanded ? t.work_toggle_less : `${t.work_toggle_all}`;
 }
 
-if (toggleProjectsBtn && extraCards.length > 0) {
+function applyWorkFilter(filter, animateCards = true) {
+    currentWorkFilter = filter;
+    projectsExpanded = filter === 'all';
+
+    workFilterBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-filter') === filter);
+    });
+
+    const visibleCards = [];
+    allWorkCards.forEach(card => {
+        const isFeatured = card.getAttribute('data-featured') === 'true';
+        const cat = card.getAttribute('data-category');
+        let shouldShow = false;
+        if (filter === 'all') shouldShow = true;
+        else if (filter === 'featured') shouldShow = isFeatured;
+        else shouldShow = cat === filter;
+
+        card.classList.toggle('is-hidden-card', !shouldShow);
+        if (shouldShow) visibleCards.push(card);
+    });
+
+    // Keep toggle button synced and visible only for featured/all views
+    if (toggleProjectsBtn) {
+        toggleProjectsBtn.style.display = (filter === 'featured' || filter === 'all') ? 'inline-flex' : 'none';
+        updateProjectsToggleText();
+        if (toggleProjectsIcon) {
+            toggleProjectsIcon.style.transform = projectsExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+    }
+
+    if (animateCards && !prefersReducedMotion && visibleCards.length > 0) {
+        gsap.fromTo(
+            visibleCards,
+            { y: 18, opacity: 0 },
+            {
+                y: 0,
+                opacity: 1,
+                duration: 0.4,
+                stagger: 0.05,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity'
+            }
+        );
+    }
+
+    initSpotlightCards();
+    if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    detectActiveSection();
+}
+
+// Apply default featured filter on initial load
+applyWorkFilter('featured', false);
+
+workFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'featured';
+        if (filter === currentWorkFilter) return;
+        applyWorkFilter(filter, true);
+    });
+});
+
+if (toggleProjectsBtn && allWorkCards.length > 0) {
     toggleProjectsBtn.addEventListener('click', () => {
-        projectsExpanded = !projectsExpanded;
-        if (projectsExpanded) {
-            if (lenisInstance) {
-                lenisInstance.scrollTo(workWrapper, { duration: 0.25, offset: 0 });
-            } else if (workWrapper) {
-                workWrapper.scrollIntoView({ behavior: 'smooth' });
-            }
-
-            extraCards.forEach(card => {
-                card.style.display = 'block';
-                gsap.to(card, { opacity: 1, duration: 0.4, ease: 'power2.out' });
-            });
-            updateProjectsToggleText();
-            if (toggleProjectsIcon) toggleProjectsIcon.style.transform = 'rotate(180deg)';
-            if (workWrapper) workWrapper.classList.add('is-expanded');
-
-            if (typeof window.syncWorkWrapperHeight === 'function') window.syncWorkWrapperHeight();
-            ScrollTrigger.refresh();
-            initSpotlightCards();
-        } else {
-            if (lenisInstance) {
-                lenisInstance.scrollTo(workWrapper, { duration: 0.55, offset: 0 });
-            } else if (workWrapper) {
-                workWrapper.scrollIntoView({ behavior: 'smooth' });
-            }
-
-            setTimeout(() => {
-                extraCards.forEach(card => {
-                    gsap.to(card, {
-                        opacity: 0,
-                        duration: 0.28,
-                        ease: 'power2.in',
-                        onComplete: () => {
-                            card.style.display = 'none';
-                        }
-                    });
-                });
-                updateProjectsToggleText();
-                if (toggleProjectsIcon) toggleProjectsIcon.style.transform = 'rotate(0deg)';
-                if (workWrapper) workWrapper.classList.remove('is-expanded');
-
-                setTimeout(() => {
-                    if (typeof window.syncWorkWrapperHeight === 'function') window.syncWorkWrapperHeight();
-                    ScrollTrigger.refresh();
-                }, 310);
-            }, 260);
+        const nextFilter = projectsExpanded ? 'featured' : 'all';
+        applyWorkFilter(nextFilter, true);
+        if (nextFilter === 'featured' && workSectionEl && lenisInstance) {
+            lenisInstance.scrollTo(workSectionEl, { duration: 0.55, offset: -20 });
         }
     });
 }
